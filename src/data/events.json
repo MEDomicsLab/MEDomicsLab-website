@@ -15,6 +15,16 @@
             "endDate": "2026-12-11",
             "contributors": ["Simon Provost", "Mahdi Loutfi"],
             "markdown": "community/events/2026-12-10.md"
+          },
+          {
+            "title": "Thesis Defense: Automated Machine Learning for Longitudinal Classification of Tabular Data",
+            "slug": "2026-12-01-phd-sp",
+            "category": "Thesis Defenses",
+            "date": "2026-12-01",
+            "contributors": ["Simon Provost"],
+            "markdown": "community/events/2026-12-01-phd-sp.md",
+            "kind": "PhD thesis defense",
+            "venue": "University of Kent, Canterbury, England"
           }
         ]
       },
