@@ -3,6 +3,23 @@
     "year": "2026",
     "months": [
       {
+        "month": "December",
+        "items": [
+          {
+            "title": "Simon Provost successfully defended his PhD thesis",
+            "slug": "2026-12-01-simon-phd",
+            "event": {
+              "date": "2026-12-01",
+              "kind": "Thesis defense (PhD)",
+              "venue": "University of Kent, Canterbury, England"
+            },
+            "category": "Thesis Defenses",
+            "contributors": ["Simon Provost"],
+            "markdown": "community/news/2026-12-01-simon-phd.md"
+          }
+        ]
+      },
+      {
         "month": "October",
         "items": [
           {

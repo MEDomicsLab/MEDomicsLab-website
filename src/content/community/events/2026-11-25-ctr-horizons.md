@@ -24,3 +24,17 @@ The panel also features Morteza Rezanejad (Concordia University) on AI-powered d
 
 - [Event details](https://www.mcgill.ca/translational-research-cancer/events-activities/ctr-horizons/ctr-horizons-2026)
 - [Event program](https://www.mcgill.ca/translational-research-cancer/events-activities/ctr-horizons/ctr-horizons-2026/event-program)
+
+![Opening slide of the Patient Voice session, with Yujing Zou and Catherine Wilhelmy](/images/albums/2026-11-25-ctr-horizons/patient-voice-session.webp)
+
+![Talk on investigator-initiated cancer trials during the session on bringing discoveries to the clinic](/images/albums/2026-11-25-ctr-horizons/clinical-trials-talk.webp)
+
+![Rodney J. Ouellette presenting EV liquid biopsy signatures of immunotherapy response](/images/albums/2026-11-25-ctr-horizons/liquid-biopsy-talk.webp)
+
+![Talk on a real-time bioinformatics workflow for cancer sequencing](/images/albums/2026-11-25-ctr-horizons/bioinformatics-workflow-talk.webp)
+
+![Title slide of Panel 5: Multimodal Data & Missing Modalities, with Farhood Farahnak, Morteza Rezanejad, John Kildea, Martin Vallières and Mahdi Loutfi](/images/albums/2026-11-25-ctr-horizons/panel-5-multimodal-data.webp)
+
+![Entrance of the conference venue in downtown Montréal, decorated with lit trees](/images/albums/2026-11-25-ctr-horizons/venue-exterior.webp)
+
+![View of downtown Montréal near the venue at dusk](/images/albums/2026-11-25-ctr-horizons/downtown-montreal.webp)

@@ -135,7 +135,7 @@
     "members": [
       {
         "name": "Simon Provost",
-        "position": "Postdoctoral Researcher ML4Health",
+        "position": "Postdoctoral Researcher ML4Health | McGill University",
         "slug": "simon-provost",
         "email": "simon.g.provost@mcgill.ca",
         "image": "/images/team/simon-provost/avatar.webp",
@@ -145,6 +145,11 @@
           "Agentic artificial intelligence"
         ],
         "education": [
+          {
+            "course": "Postdoctoral researcher",
+            "institution": "McGill University, Montreal, Canada",
+            "year": "2026-"
+          },
           {
             "course": "PhD Computer Science",
             "institution": "University of Kent, England",
