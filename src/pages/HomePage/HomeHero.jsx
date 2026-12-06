@@ -1,8 +1,37 @@
+import { Link } from "react-router-dom";
 import { imageSrcSet } from "../../lib/images.js";
 import { ArrowDown, Pause, Play } from "lucide-react";
 import LabVideo from "./LabVideo.jsx";
+import { GithubIcon } from "../../components/Icons/Icons.jsx";
 import homeData from "../../data/home.json";
+import layoutData from "../../data/layout.json";
 import { investigatorName, principalInvestigator } from "./homepageContent";
+
+const githubHref = layoutData.footer.social.links.find((link) =>
+  link.href.startsWith("https://github.com/")
+).href;
+const medomics = homeData.sections.ecosystem.apps.find((app) => app.name === "MEDomics");
+
+function HeroShortcuts() {
+  return (
+    <nav className="neue-hero-shortcuts" aria-label="Lab shortcuts">
+      <a href={githubHref} target="_blank" rel="noreferrer" aria-label="GitHub Organization">
+        <GithubIcon className="neue-hero-shortcut-icon" />
+        GitHub
+      </a>
+      <Link to="/#ecosystem">
+        <img
+          className="neue-hero-shortcut-icon"
+          src={medomics.logo}
+          srcSet={imageSrcSet(medomics.logo, [80, 160], "webp")}
+          sizes="20px"
+          alt=""
+        />
+        MEDomics Ecosystem
+      </Link>
+    </nav>
+  );
+}
 
 export default function HomeHero({ paused, onTogglePause }) {
   return (
@@ -15,6 +44,7 @@ export default function HomeHero({ paused, onTogglePause }) {
         <div className="neue-hero-film-origin" aria-hidden="true" />
         <div className="neue-hero-film">
           <LabVideo priority />
+          <HeroShortcuts />
           <button
             type="button"
             className="neue-motion-toggle"
