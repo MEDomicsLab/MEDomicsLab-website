@@ -61,7 +61,9 @@ export default function useHeroLayout(root, paused) {
       if (window.innerWidth <= 767) {
         hero.style.removeProperty("--hero-centre-y");
         hero.style.removeProperty("--hero-available-height");
+        hero.style.setProperty("--hero-foot", `${hero.offsetHeight - bottom.offsetTop}px`);
       } else {
+        hero.style.removeProperty("--hero-foot");
         const navBottom = navigation.offsetTop + navigation.offsetHeight / 2;
         hero.style.setProperty("--hero-available-height", `${bottom.offsetTop - navBottom}px`);
         hero.style.setProperty("--hero-centre-y", `${(navBottom + bottom.offsetTop) / 2}px`);
@@ -127,6 +129,7 @@ export default function useHeroLayout(root, paused) {
         "brand-x",
         "brand-y",
         "brand-scale",
+        "foot",
       ]) {
         hero.style.removeProperty(`--hero-${property}`);
       }

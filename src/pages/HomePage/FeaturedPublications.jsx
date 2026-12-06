@@ -5,6 +5,13 @@ import home from "../../data/home.json";
 
 const { featuredPublications } = home.sections;
 
+const keepInView = (tab) =>
+  requestAnimationFrame(() => {
+    if (!window.matchMedia("(max-width: 767px)").matches) return;
+    const top = tab.getBoundingClientRect().top;
+    if (top < 24) window.scrollBy({ top: top - 24 });
+  });
+
 export default function FeaturedPublications() {
   const [active, setActive] = useState(0);
 
@@ -22,7 +29,10 @@ export default function FeaturedPublications() {
           </PageLink>
         </div>
       </div>
-      <div className="neue-publication-panels" onMouseLeave={() => setActive(0)}>
+      <div
+        className="neue-publication-panels"
+        onPointerLeave={(event) => event.pointerType === "mouse" && setActive(0)}
+      >
         {featuredPublications.map((paper, index) => (
           <article
             className={`neue-publication-panel neue-publication-panel-${index} ${active === index ? "is-open" : ""}`}
@@ -32,7 +42,10 @@ export default function FeaturedPublications() {
               className="neue-publication-tab"
               onMouseEnter={() => setActive(index)}
               onFocus={() => setActive(index)}
-              onClick={() => setActive(index)}
+              onClick={(event) => {
+                setActive(index);
+                keepInView(event.currentTarget);
+              }}
               aria-expanded={active === index}
               aria-controls={`paper-content-${index}`}
               id={`paper-tab-${index}`}
