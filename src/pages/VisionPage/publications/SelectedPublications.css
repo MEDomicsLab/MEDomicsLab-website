@@ -36,9 +36,9 @@
 }
 
 @media (max-width: 800px) {
-  .vision-pubs > h2,
-  .vision-bibliography > h3 {
-    text-align: center;
+  .vision-pubs > h2 {
+    width: var(--vision-reading-width);
+    margin-inline: auto;
   }
   .vision-bibliography h3 {
     padding-top: 0;

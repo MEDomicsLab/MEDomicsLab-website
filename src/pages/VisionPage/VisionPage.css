@@ -124,9 +124,6 @@
   .vision-row :is(.vision-lede, .vision-argument) {
     max-width: none;
   }
-  .vision-row > :is(h2, h3) {
-    text-align: center;
-  }
 }
 @media (max-width: 640px) {
   .vision-page {
