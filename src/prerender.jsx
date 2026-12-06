@@ -1,7 +1,7 @@
 import { PassThrough } from "node:stream";
 import { renderToPipeableStream } from "react-dom/server";
 import { HelmetProvider } from "react-helmet-async";
-import { StaticRouter } from "react-router-dom/server.js";
+import { StaticRouter } from "react-router-dom";
 import App from "./App.jsx";
 import Seo from "./components/Seo/Seo.jsx";
 import { getMarkdownContent } from "./lib/markdown.js";
