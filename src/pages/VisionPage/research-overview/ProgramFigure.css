@@ -144,3 +144,41 @@
 .vision-program-figure {
   margin-top: clamp(64px, 8vw, 120px);
 }
+@media (max-width: 640px) {
+  .pf-stage {
+    width: calc(100% + 24px);
+    margin-inline: -12px;
+  }
+  .pf .pf-title {
+    font-size: 21px;
+  }
+  .pf .pf-head {
+    font-size: 26px;
+  }
+  .pf .pf-family {
+    font-size: 28px;
+  }
+  .pf .pf-model {
+    font-size: 21px;
+  }
+  .pf .pf-small,
+  .pf .pf-agents .pf-title {
+    font-size: 21px;
+  }
+  .pf .pf-sub {
+    font-size: 21px;
+  }
+  .pf .pf-domain,
+  .pf .pf-line {
+    font-size: 18px;
+  }
+  .pf .pf-label {
+    font-size: 17px;
+  }
+  .pf .pf-tag-label {
+    font-size: 16px;
+  }
+  .pf .pf-legend text {
+    font-size: 18px;
+  }
+}
