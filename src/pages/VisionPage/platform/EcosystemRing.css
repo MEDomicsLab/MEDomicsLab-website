@@ -166,7 +166,7 @@
 @media (max-width: 699px) {
   .vision-ring {
     --ring-top: 92px;
-    --ring-bottom: calc(84px + env(safe-area-inset-bottom));
+    --ring-bottom: calc(164px + env(safe-area-inset-bottom));
   }
   .vision-ring[data-gallery="static"] .vision-ring-cards {
     grid-auto-flow: column;
@@ -182,5 +182,19 @@
   }
   .vision-ring[data-gallery="orbit"] .vision-ring-viewport {
     mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  }
+  .vision-ring[data-gallery="orbit"] .vision-ring-track {
+    --safe: calc(100svh - var(--ring-top) - var(--ring-bottom));
+    --poster: min(90cqw, var(--safe) * 0.84);
+    margin-top: calc(40px - var(--ring-top) - (var(--safe) - var(--poster)) / 2);
+  }
+  .vision-ring[data-gallery="orbit"] .vision-ring-details {
+    top: calc(var(--ring-top) + (var(--safe) + var(--poster)) / 2 + 28px);
+    bottom: auto;
+  }
+  .vision-platform-lead {
+    position: relative;
+    z-index: 1;
+    margin-top: 88px;
   }
 }
