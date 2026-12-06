@@ -20,9 +20,3 @@
     text-box: trim-start cap alphabetic;
   }
 }
-
-@media (max-width: 800px) {
-  .vision-gaps .vision-subtitle {
-    text-align: center;
-  }
-}
