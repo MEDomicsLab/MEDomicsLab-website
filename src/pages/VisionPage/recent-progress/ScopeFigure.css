@@ -105,3 +105,25 @@
 .scope-art[data-active~="III"] .scope-arc-label[data-axis="III"] {
   fill: var(--neue-paper);
 }
+@media (max-width: 640px) {
+  .scope-stage {
+    width: calc(100% + 24px);
+    margin-inline: -12px;
+  }
+  .scope .scope-topic text {
+    font-size: 23px;
+  }
+  .scope .scope-cites,
+  .scope .scope-topic .scope-cites {
+    font-size: 17px;
+  }
+  .scope .scope-arc-label {
+    font-size: 16px;
+  }
+  .scope-app-label {
+    overflow: visible;
+  }
+  .scope .scope-app-link {
+    font-size: 22px;
+  }
+}
