@@ -1,7 +1,7 @@
 import { imageSrcSet } from "../../lib/images.js";
 import useMediaQuery from "../../lib/useMediaQuery.js";
 import PageLink from "../PageLink/PageLink.jsx";
-import { useLayoutEffect, useRef } from "react";
+import { Fragment, useLayoutEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import ShinyText from "../ShinyText/ShinyText.jsx";
@@ -168,7 +168,16 @@ export default function Footer() {
                 </span>
               ) : (
                 <a key={link.href} href={link.href}>
-                  {link.label}
+                  {link.label.split("@").map((part, index) => (
+                    <Fragment key={part}>
+                      {index > 0 && (
+                        <>
+                          <wbr />@
+                        </>
+                      )}
+                      {part}
+                    </Fragment>
+                  ))}
                 </a>
               )
             )}
