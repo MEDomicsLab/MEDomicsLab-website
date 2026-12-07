@@ -60,23 +60,16 @@ test("hero glass swells on press, changes its lens while moving and settles on r
   await expect.poll(scale).toBeCloseTo(1, 3);
 });
 
-test("ecosystem glass link preserves client routing and native new-tab behavior", async ({
-  page,
-  context,
-}) => {
+test("platform glass link opens medomics.app in a new tab", async ({ page, context }) => {
+  await context.route("https://medomics.app/**", (route) =>
+    route.fulfill({ contentType: "text/html", body: "MEDomics" })
+  );
   await page.goto("/research");
-  await page.evaluate(() => {
-    document.documentElement.dataset.glassNavigation = "same-document";
-  });
-  const ecosystem = page.locator(".liquid-ecosystem-anchor a");
   const popupPromise = context.waitForEvent("page");
-  await ecosystem.click({ button: "middle" });
+  await page.locator(".liquid-ecosystem-anchor a").click();
   const popup = await popupPromise;
-  await expect(popup).toHaveURL(/\/#ecosystem$/);
-  await popup.close();
-  await ecosystem.click();
-  await expect(page).toHaveURL(/\/#ecosystem$/);
-  await expect(page.locator("html")).toHaveAttribute("data-glass-navigation", "same-document");
+  await expect(popup).toHaveURL("https://medomics.app/");
+  await expect(page).toHaveURL(/\/research$/);
 });
 
 test("reduced transparency gives the glass an opaque fallback and preserves navigation", async ({

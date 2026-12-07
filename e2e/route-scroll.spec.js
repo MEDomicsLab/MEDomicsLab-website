@@ -148,23 +148,13 @@ for (const reducedMotion of ["no-preference", "reduce"]) {
         return Math.abs((stage.top + stage.bottom) / 2 - window.innerHeight / 2);
       });
 
-    test("the ecosystem shortcut reaches its section from another route and on repeat visits", async ({
+    test("an ecosystem link lands with its orbit centred and keeps it on reload", async ({
       page,
     }) => {
-      for (const path of ["/research", "/"]) {
-        await page.goto(path);
-        if (path === "/") await page.keyboard.press("Escape");
-        const shortcut = page.getByRole("link", { name: "MEDomics Ecosystem", exact: true });
-        await shortcut.click();
-        await expect(page).toHaveURL(/\/#ecosystem$/);
-        const distance = () => offCentre(page);
-        await expect.poll(distance).toBeLessThan(2);
-        await page.waitForTimeout(800);
-        expect(await distance()).toBeLessThan(2);
-        await page.evaluate(() => window.scrollTo(0, 0));
-        await shortcut.press("Enter");
-        await expect.poll(distance).toBeLessThan(2);
-      }
+      await page.goto("/#ecosystem");
+      await expect.poll(() => offCentre(page)).toBeLessThan(2);
+      await page.waitForTimeout(800);
+      expect(await offCentre(page)).toBeLessThan(2);
       await page.reload();
       await expect.poll(() => offCentre(page)).toBeLessThan(2);
     });

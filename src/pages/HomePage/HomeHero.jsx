@@ -1,4 +1,3 @@
-import { Link } from "react-router-dom";
 import { imageSrcSet } from "../../lib/images.js";
 import { ArrowDown, Pause, Play } from "lucide-react";
 import LabVideo from "./LabVideo.jsx";
@@ -19,7 +18,7 @@ function HeroShortcuts() {
         <GithubIcon className="neue-hero-shortcut-icon" />
         GitHub
       </a>
-      <Link to="/#ecosystem">
+      <a href={medomics.website} target="_blank" rel="noreferrer">
         <img
           className="neue-hero-shortcut-icon"
           src={medomics.logo}
@@ -27,8 +26,8 @@ function HeroShortcuts() {
           sizes="20px"
           alt=""
         />
-        MEDomics Ecosystem
-      </Link>
+        MEDomics Platform
+      </a>
     </nav>
   );
 }

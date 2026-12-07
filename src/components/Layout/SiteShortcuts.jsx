@@ -45,7 +45,7 @@ export default function SiteShortcuts({ href }) {
         onActivity={wake}
       />
       <AnimatedShortcut
-        label="MEDomics Ecosystem"
+        label="MEDomics Platform"
         icon={
           <img
             className="nav-action-icon nav-action-logo"
@@ -55,7 +55,7 @@ export default function SiteShortcuts({ href }) {
             alt=""
           />
         }
-        to="/#ecosystem"
+        href={medomics.website}
         className={cn(docked && idle && "is-idle", !docked && "is-in-hero")}
         surfaceClassName="liquid-ecosystem-anchor"
         style={{
