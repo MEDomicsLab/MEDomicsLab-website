@@ -154,6 +154,14 @@ export default function Ecosystem() {
               <span className="ecosystem-line ecosystem-line-last">Ecosystem.</span>
             </span>
           </h2>
+          <a
+            className="neue-ecosystem-more"
+            href="https://medomics.app/"
+            target="_blank"
+            rel="noreferrer"
+          >
+            MEDomics.app/
+          </a>
         </div>
         <div ref={orbit} className="neue-ecosystem-orbit">
           {ecosystemApps.map((item, index) => (

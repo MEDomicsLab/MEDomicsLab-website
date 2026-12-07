@@ -315,7 +315,10 @@ test.describe("phone menu shortcuts", () => {
     await expect(toggle).toHaveAttribute("aria-expanded", "false");
     await expect
       .poll(() =>
-        page.locator("#ecosystem").evaluate((el) => Math.abs(el.getBoundingClientRect().top))
+        page.locator("#ecosystem").evaluate((el) => {
+          const stage = el.querySelector(".neue-ecosystem-stage").getBoundingClientRect();
+          return Math.abs((stage.top + stage.bottom) / 2 - window.innerHeight / 2);
+        })
       )
       .toBeLessThan(2);
   });
