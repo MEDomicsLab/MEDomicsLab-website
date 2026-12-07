@@ -224,7 +224,13 @@ export default function MobileNav({ githubHref }) {
             <span>GitHub Organization</span>
             <ArrowUpRight size={18} aria-hidden="true" />
           </a>
-          <Link to="/#ecosystem" className="mobile-nav-cta is-primary blue-paper">
+          <a
+            href={medomics.website}
+            target="_blank"
+            rel="noreferrer"
+            className="mobile-nav-cta is-primary blue-paper"
+            onClick={() => setOpen(false)}
+          >
             <img
               className="mobile-nav-cta-icon"
               src={medomics.logo}
@@ -232,9 +238,9 @@ export default function MobileNav({ githubHref }) {
               sizes="20px"
               alt=""
             />
-            <span>MEDomics Ecosystem</span>
-            <ArrowRight size={18} aria-hidden="true" />
-          </Link>
+            <span>MEDomics Platform</span>
+            <ArrowUpRight size={18} aria-hidden="true" />
+          </a>
         </div>
       </nav>
     </div>

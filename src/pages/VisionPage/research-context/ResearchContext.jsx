@@ -1,5 +1,4 @@
 import { Link } from "react-router-dom";
-import home from "../../../data/home.json";
 import vision from "../../../data/vision.json";
 import CoreQuestion from "../shared/CoreQuestion.jsx";
 import useReveal from "../shared/useReveal.js";
@@ -7,8 +6,6 @@ import VisionFigure from "../shared/VisionFigure.jsx";
 import CycleFigure from "./CycleFigure.jsx";
 import Premises from "./Premises.jsx";
 import "./ResearchContext.css";
-
-const medomics = home.sections.ecosystem.apps.find(({ name }) => name === "MEDomics");
 
 function Overview() {
   const opening = useReveal();
@@ -37,7 +34,7 @@ function Cycle() {
       className="vision-cycle-figure"
       {...vision.figures.cycle}
     >
-      <CycleFigure />
+      <CycleFigure steps={vision.figures.cycle.steps} />
     </VisionFigure>
   );
 }
@@ -61,8 +58,8 @@ function LongTerm() {
       <CoreQuestion lead={vision.researchQuestionLead}>{vision.researchQuestion}</CoreQuestion>
       <div className="vision-approach">
         <p className="vision-approach-text" data-reveal="">
-          {vision.approach.lead} <Link to="/research/medomics-platform">MEDomics</Link> (
-          <a href={medomics.website}>medomics.app</a>), {vision.approach.description}
+          {vision.approach.lead} <Link to="/research/medomics-platform">MEDomics</Link>,{" "}
+          {vision.approach.description}
         </p>
         <Cycle />
       </div>

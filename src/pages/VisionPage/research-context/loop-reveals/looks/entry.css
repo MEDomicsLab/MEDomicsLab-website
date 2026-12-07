@@ -1,0 +1,44 @@
+[data-variation="entry"] {
+  --fade: 0.12;
+  --blur: 6px;
+}
+
+[data-variation="entry"] .statement {
+  transition:
+    opacity var(--fall-duration, 0.5s) cubic-bezier(0.76, 0, 0.24, 1),
+    filter var(--fall-duration, 0.5s) cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+[data-variation="entry"] .block.is-reading .statement {
+  opacity: var(--fade);
+  filter: blur(var(--blur));
+  transition:
+    opacity 0.5s,
+    filter 0.5s;
+}
+
+[data-variation="entry"] .card {
+  width: max-content;
+}
+
+[data-variation="entry"] .card__label {
+  font-size: var(--word-size);
+  font-weight: var(--weight-text);
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+}
+
+[data-variation="entry"] .card__label {
+  margin-bottom: 15px;
+  color: var(--color-dim);
+  text-align: center;
+}
+
+[data-variation="entry"] .card__text {
+  max-width: calc(var(--size-small) * 20);
+  font-size: var(--size-small);
+  line-height: var(--leading-small);
+  letter-spacing: -0.02em;
+  text-align: center;
+  color: var(--color-link);
+}

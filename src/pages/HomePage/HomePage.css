@@ -582,13 +582,15 @@ body:has(.neue-home-layout) .nav-dropdown-portal {
 
 .neue-ecosystem {
   --orbit-radius: 29vw;
-  height: 82vw;
-  min-height: 850px;
+  --stage-height: max(82vw, 850px);
   overflow: clip;
+}
+.neue-home .neue-ecosystem {
+  scroll-margin-top: calc((100svh - var(--stage-height)) / 2);
 }
 .neue-ecosystem-stage {
   position: relative;
-  height: 100%;
+  height: var(--stage-height);
   overflow: clip;
 }
 .neue-ecosystem-centre {
@@ -619,6 +621,30 @@ body:has(.neue-home-layout) .nav-dropdown-portal {
   display: block;
 }
 .neue-ecosystem.is-open .neue-ecosystem-title {
+  opacity: 0.5;
+}
+.neue-home .neue-ecosystem-more {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  translate: -50% 0;
+  margin-top: clamp(10px, 1.4vw, 24px);
+  padding: 4px 2px;
+  color: #ebebeb73;
+  font-size: clamp(13px, 1vw, 16px);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  text-decoration: none;
+  pointer-events: auto;
+  transition:
+    color 0.3s,
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.neue-home .neue-ecosystem-more:hover,
+.neue-home .neue-ecosystem-more:focus-visible {
+  color: var(--neue-paper);
+}
+.neue-ecosystem.is-open .neue-ecosystem-more {
   opacity: 0.5;
 }
 .neue-stat-counts {
@@ -1667,11 +1693,7 @@ body:has(.neue-home-layout) .nav-dropdown-portal {
   }
   .neue-ecosystem {
     --orbit-radius: 56vw;
-    min-height: 0;
-    height: 178vw;
-  }
-  .neue-ecosystem-stage {
-    height: 100%;
+    --stage-height: 178vw;
   }
   .neue-ecosystem-centre {
     width: 65%;

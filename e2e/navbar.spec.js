@@ -107,9 +107,9 @@ test.describe("main navigation", () => {
         "href",
         "https://github.com/MEDomicsLab"
       );
-      const ecosystem = navigation.getByRole("link", { name: "MEDomics Ecosystem" });
-      await expect(ecosystem).toHaveAttribute("href", "/#ecosystem");
-      await expect(ecosystem).toHaveClass(/\bblue-paper\b/);
+      const platform = navigation.getByRole("link", { name: "MEDomics Platform" });
+      await expect(platform).toHaveAttribute("href", "https://medomics.app/");
+      await expect(platform).toHaveClass(/\bblue-paper\b/);
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
 
       await page.keyboard.press("Escape");
@@ -240,6 +240,9 @@ test.describe("navigation shortcuts", () => {
       await context.route("https://github.com/**", (route) =>
         route.fulfill({ contentType: "text/html", body: "GitHub organization" })
       );
+      await context.route("https://medomics.app/**", (route) =>
+        route.fulfill({ contentType: "text/html", body: "MEDomics" })
+      );
       for (const path of ["/", "/research"]) {
         await page.goto(path);
         if (path === "/") await page.keyboard.press("Escape");
@@ -249,8 +252,10 @@ test.describe("navigation shortcuts", () => {
           name: path === "/" ? "GitHub Organization" : "GitHub",
           exact: true,
         });
-        const ecosystem = page.getByRole("link", { name: "MEDomics Ecosystem", exact: true });
-        await expect(ecosystem).toHaveAttribute("href", "/#ecosystem");
+        const platform = page
+          .locator(".site-shortcuts")
+          .getByRole("link", { name: "MEDomics Platform", exact: true });
+        await expect(platform).toHaveAttribute("href", "https://medomics.app/");
         await expect(github).not.toHaveAttribute("aria-haspopup");
         await expect
           .poll(async () => {
@@ -284,6 +289,9 @@ test.describe("navigation shortcuts", () => {
         const popup = await popupPromise;
         await expect(popup).toHaveURL("https://github.com/MEDomicsLab");
         await popup.close();
+        const platformPopup = page.waitForEvent("popup");
+        await platform.click();
+        await expect(await platformPopup).toHaveURL("https://medomics.app/");
       }
     });
   }
@@ -292,12 +300,15 @@ test.describe("navigation shortcuts", () => {
 test.describe("phone menu shortcuts", () => {
   test.use({ viewport: { width: 390, height: 844 }, hasTouch: true });
 
-  test("the menu opens the GitHub organisation and reaches the ecosystem section", async ({
+  test("the menu opens the GitHub organisation and the MEDomics Platform", async ({
     page,
     context,
   }) => {
     await context.route("https://github.com/**", (route) =>
       route.fulfill({ contentType: "text/html", body: "GitHub organization" })
+    );
+    await context.route("https://medomics.app/**", (route) =>
+      route.fulfill({ contentType: "text/html", body: "MEDomics" })
     );
     await page.goto("/research");
     const toggle = page.locator(".mobile-nav-burger");
@@ -310,14 +321,11 @@ test.describe("phone menu shortcuts", () => {
     await popup.close();
     await expect(toggle).toHaveAttribute("aria-expanded", "false");
     await toggle.tap();
-    await menu.getByRole("link", { name: "MEDomics Ecosystem", exact: true }).tap();
-    await expect(page).toHaveURL(/\/#ecosystem$/);
+    const platformPopup = page.waitForEvent("popup");
+    await menu.getByRole("link", { name: "MEDomics Platform", exact: true }).tap();
+    await expect(await platformPopup).toHaveURL("https://medomics.app/");
+    await expect(page).toHaveURL(/\/research$/);
     await expect(toggle).toHaveAttribute("aria-expanded", "false");
-    await expect
-      .poll(() =>
-        page.locator("#ecosystem").evaluate((el) => Math.abs(el.getBoundingClientRect().top))
-      )
-      .toBeLessThan(2);
   });
 });
 
@@ -344,7 +352,7 @@ for (const width of [768, 1440]) {
 
 test("both shortcuts use the same icon, label and arrow hover animation", async ({ page }) => {
   await page.goto("/research");
-  for (const label of ["GitHub", "MEDomics Ecosystem"]) {
+  for (const label of ["GitHub", "MEDomics Platform"]) {
     const shortcut = page.getByRole("link", { name: label, exact: true });
     await shortcut.hover();
     await expect(shortcut.locator(".nav-action-slide__icon")).toHaveCSS("opacity", "0");

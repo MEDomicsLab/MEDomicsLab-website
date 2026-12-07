@@ -1,0 +1,108 @@
+.loop {
+  --color-text: rgb(240 231 212 / 58%);
+  --color-strong: var(--neue-paper);
+  --color-link: rgb(240 231 212 / 78%);
+  --color-dim: rgb(240 231 212 / 40%);
+  --margin: 15px;
+  --size-small: 15px;
+  --leading-small: round(var(--size-small) * 1.3, 1px);
+  --weight-text: 400;
+  --word-size: calc(100cqw * 28 / 520);
+  position: relative;
+  color: var(--color-text);
+  font-family: inherit;
+}
+@media (min-width: 53em) {
+  .loop {
+    --margin: 30px;
+    --size-small: 18px;
+  }
+}
+
+.loop .block {
+  position: relative;
+  container-type: inline-size;
+}
+
+.loop .statement {
+  --loop-ink: var(--color-strong);
+  position: relative;
+  aspect-ratio: 520 / 300;
+  color: var(--color-strong);
+  font-size: var(--word-size);
+  line-height: round(calc(var(--word-size) * 1.2), 1px);
+  letter-spacing: -0.035em;
+}
+
+.loop .cycle-art {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.loop .cycle-arc {
+  fill: none;
+  stroke: var(--loop-ink);
+  stroke-opacity: 0.55;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+.loop .cycle-tip path {
+  fill: none;
+  stroke: var(--loop-ink);
+  stroke-opacity: 0.85;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.loop-word {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  line-height: 1;
+  white-space: nowrap;
+  translate: 0 -0.78em;
+}
+.loop-word--end {
+  translate: -100% -0.78em;
+}
+
+.loop .term {
+  color: var(--color-dim);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+.loop .term:hover,
+.loop .term.is-open {
+  color: var(--color-strong);
+}
+.loop .term:focus-visible {
+  outline: 2px solid var(--neue-paper);
+  outline-offset: 4px;
+}
+
+.loop .card {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 10;
+  width: max-content;
+  max-width: min(300px, 100vw - 2 * var(--margin));
+  pointer-events: none;
+  visibility: hidden;
+  opacity: 0;
+  text-align: left;
+}
+.loop .card__label,
+.loop .card__text {
+  display: block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loop .term {
+    transition: none;
+  }
+}

@@ -238,7 +238,7 @@
         "cycle": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["title", "caption"],
+          "required": ["title", "caption", "steps"],
           "properties": {
             "title": {
               "type": "string",
@@ -247,6 +247,21 @@
             "caption": {
               "type": "string",
               "minLength": 1
+            },
+            "steps": {
+              "description": "The loop's four words, clockwise from the top left, each with the objective it opens: the word rises out of the loop as its title and the text follows under it.",
+              "type": "array",
+              "minItems": 4,
+              "maxItems": 4,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["name", "text"],
+                "properties": {
+                  "name": { "type": "string", "minLength": 1 },
+                  "text": { "type": "string", "minLength": 1 }
+                }
+              }
             }
           }
         },
