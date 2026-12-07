@@ -2,6 +2,7 @@ import { expect, test } from "@playwright/test";
 import teamData from "../src/data/team.json" with { type: "json" };
 import publicationsData from "../src/data/publications.json" with { type: "json" };
 import projectsData from "../src/data/research-projects.json" with { type: "json" };
+import visionData from "../src/data/vision.json" with { type: "json" };
 
 const doctorateCount = projectsData.filter((project) => project.track === "Doctorate").length;
 
@@ -441,7 +442,7 @@ test("Vision figures stay inline and only reveal their captions on hover", async
     "https://medomics.app/"
   );
   await expect(longTerm.locator("figcaption")).toHaveText(
-    "MEDomics: A Collaborative Platform for Medical Data Modeling"
+    "Vision of MEDomics: A Collaborative Platform for Medical Data Modeling Assisted by Local Agentic AI"
   );
   // Like a slide, the question needs no visible lead-in; screen readers still get one.
   await expect(longTerm.locator(".vision-question")).not.toContainText(":");
@@ -475,6 +476,48 @@ test("Vision figures stay inline and only reveal their captions on hover", async
     const target = await link.getAttribute("href");
     await expect(page.locator(target)).toHaveCount(1);
   }
+});
+
+test("the loop's words open their objectives and the caption steps aside", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await withoutBanners(page);
+  await page.goto("/vision");
+  const steps = visionData.figures.cycle.steps;
+  const figure = page.locator(".vision-cycle-figure");
+  await figure.scrollIntoViewIfNeeded();
+  const loop = figure.locator(".loop");
+  await expect(loop).toHaveAttribute("data-variation", "entry");
+  const words = loop.locator(".term");
+  await expect(words).toHaveText(steps.map((step) => step.name));
+  await expect(figure.getByRole("img")).toHaveCount(0);
+  const caption = figure.locator("figcaption");
+
+  const opacityOf = (locator) =>
+    locator.evaluate((el) => {
+      const style = getComputedStyle(el);
+      return style.visibility === "visible" ? Number(style.opacity) : 0;
+    });
+  for (const [index, step] of steps.entries()) {
+    const word = words.nth(index);
+    await word.hover();
+    await expect(word).toHaveClass(/\bis-open\b/);
+    const card = page.locator(`#${await word.getAttribute("aria-describedby")}`);
+    await expect(card).toHaveAttribute("role", "tooltip");
+    await expect(card).toContainText(step.name);
+    await expect(card).toContainText(step.text);
+    await expect.poll(() => opacityOf(card)).toBeGreaterThan(0.9);
+    await expect.poll(() => opacityOf(caption)).toBe(0);
+
+    await page.mouse.move(1, 1);
+    await expect(word).not.toHaveClass(/\bis-open\b/);
+  }
+  await figure.hover({ position: { x: 4, y: 4 } });
+  await expect.poll(() => opacityOf(caption)).toBe(1);
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth
+    )
+  ).toBeLessThanOrEqual(1);
 });
 
 test("the research context tells why before the premises, and every part has its subtitle", async ({

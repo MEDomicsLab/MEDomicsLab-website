@@ -25,3 +25,16 @@
   font-size: 28px;
   letter-spacing: -0.035em;
 }
+
+.vision-figure.vision-cycle-figure figcaption {
+  transition: opacity 0.5s cubic-bezier(0.76, 0, 0.24, 1);
+}
+.vision-figure.vision-cycle-figure:has(.block.is-reading) figcaption {
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .vision-figure.vision-cycle-figure figcaption {
+    transition: none;
+  }
+}

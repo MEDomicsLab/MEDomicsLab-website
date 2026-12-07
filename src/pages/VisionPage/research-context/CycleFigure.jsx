@@ -1,4 +1,4 @@
-import { useId } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import "./CycleFigure.css";
 
 const ARCS = [
@@ -7,14 +7,14 @@ const ARCS = [
   "M348.0 333.1A132 132 0 0 1 212.0 333.1",
   "M166.9 288.0A132 132 0 0 1 166.9 152.0",
 ];
-const STEPS = [
-  { name: "Optimize", x: 168, y: 108, anchor: "end" },
-  { name: "Guide", x: 392, y: 108, anchor: "start" },
-  { name: "Discover", x: 392, y: 352, anchor: "start" },
-  { name: "Validate", x: 168, y: 352, anchor: "end" },
+const PLACES = [
+  { x: 168, y: 108, anchor: "end" },
+  { x: 392, y: 108, anchor: "start" },
+  { x: 392, y: 352, anchor: "start" },
+  { x: 168, y: 352, anchor: "end" },
 ];
 
-export default function CycleFigure() {
+function StaticLoop({ steps }) {
   const id = useId().replace(/:/g, "");
   return (
     <svg
@@ -48,17 +48,45 @@ export default function CycleFigure() {
         width="116"
         height="112"
       />
-      {STEPS.map((step) => (
+      {steps.map((step, i) => (
         <text
           key={step.name}
           className="cycle-label"
-          x={step.x}
-          y={step.y}
-          textAnchor={step.anchor}
+          x={PLACES[i].x}
+          y={PLACES[i].y}
+          textAnchor={PLACES[i].anchor}
         >
           {step.name}
         </text>
       ))}
     </svg>
+  );
+}
+
+export default function CycleFigure({ steps }) {
+  const host = useRef(null);
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    let takeDown = null;
+    let cancelled = false;
+    Promise.all([import("./loop-reveals/index.js"), document.fonts?.ready]).then(
+      ([{ mountLoop }]) => {
+        if (cancelled || !host.current) return;
+        takeDown = mountLoop(host.current, { steps });
+        setReady(true);
+      }
+    );
+    return () => {
+      cancelled = true;
+      takeDown?.();
+    };
+  }, [steps]);
+
+  return (
+    <div className="cycle-loop">
+      <div ref={host} className="cycle-loop-host" />
+      {!ready && <StaticLoop steps={steps} />}
+    </div>
   );
 }

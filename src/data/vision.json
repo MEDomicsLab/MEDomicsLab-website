@@ -103,8 +103,26 @@
       "caption": "Our current program (solid lines) currently focuses on Specialist Medical AI for Precision Medicine, within the long-term vision (dashed lines) of Agentic AI bridging Generalist/Specialist/Precision Medical AI."
     },
     "cycle": {
-      "title": "MEDomics:",
-      "caption": "A Collaborative Platform for Medical Data Modeling"
+      "title": "Vision of MEDomics:",
+      "caption": "A Collaborative Platform for Medical Data Modeling Assisted by Local Agentic AI",
+      "steps": [
+        {
+          "name": "Optimize",
+          "text": "To address the challenge of performing automated machine learning with repeated measurements in patient care trajectories, a combinatorial optimization approach will be developed."
+        },
+        {
+          "name": "Guide",
+          "text": "To address the challenge of developing complex modeling workflows with multimodal and longitudinal medical data, a local Agentic AI Assistant will be developed within the MEDomics platform."
+        },
+        {
+          "name": "Discover",
+          "text": "To address the challenge of modeling multimodal graph data interactions relevant for predictive modeling, a discovery approach based on reinforcement learning (RL) will be developed."
+        },
+        {
+          "name": "Validate",
+          "text": "To address the challenge of optimizing the working synergy among interdisciplinary medical AI research teams, the utility of MEDomics will be assessed in terms of enhanced collaborative research."
+        }
+      ]
     },
     "scope": {
       "title": "Scope of the current research program and recent progress.",

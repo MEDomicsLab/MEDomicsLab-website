@@ -37,7 +37,7 @@ function Cycle() {
       className="vision-cycle-figure"
       {...vision.figures.cycle}
     >
-      <CycleFigure />
+      <CycleFigure steps={vision.figures.cycle.steps} />
     </VisionFigure>
   );
 }
