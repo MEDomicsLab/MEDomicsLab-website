@@ -431,16 +431,13 @@ test("Vision figures stay inline and only reveal their captions on hover", async
   ).toBe(true);
   const approach = longTerm.locator(".vision-approach-text");
   await expect(approach).toHaveText(
-    "For this purpose, we anchor our work on MEDomics (medomics.app), an open-source platform developed by our group."
+    "For this purpose, we anchor our work on MEDomics, an open-source platform developed by our group."
   );
   await expect(approach.getByRole("link", { name: "MEDomics", exact: true })).toHaveAttribute(
     "href",
     "/research/medomics-platform"
   );
-  await expect(approach.getByRole("link", { name: "medomics.app" })).toHaveAttribute(
-    "href",
-    "https://medomics.app/"
-  );
+  await expect(approach.getByRole("link")).toHaveCount(1);
   await expect(longTerm.locator("figcaption")).toHaveText(
     "Vision of MEDomics: A Collaborative Platform for Medical Data Modeling Assisted by Local Agentic AI"
   );
