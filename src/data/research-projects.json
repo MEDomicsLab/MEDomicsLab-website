@@ -81,6 +81,21 @@
     "markdown": "community/research/project-active/MED3pa/index.md"
   },
   {
+    "title": "MED3pa-app – No-code confidence-aware model evaluation",
+    "slug": "med3pa-app",
+    "summary": "Desktop application that runs the MED3pa analysis without code: audit a trained model, find where it fails, and deploy it so it abstains on low-confidence patients.",
+    "status": "Active",
+    "track": "General",
+    "ecosystem": true,
+    "coverImage": {
+      "url": "/images/homepage-neue/next/med3pa-app.webp",
+      "alt": "MED3pa-app poster: a declaration-rate slider splits patients into those the model answers for and those routed to a clinician"
+    },
+    "homeCard": "/images/homepage-neue/next/med3pa-app.webp",
+    "researchers": ["thanhtri-nguyen", "olivier-lefebvre", "martin-vallieres"],
+    "markdown": "community/research/project-active/med3pa-app/index.md"
+  },
+  {
     "title": "Predictive modeling based on multi-level graphical representations of multimodal healthcare data",
     "slug": "multilevel-graphs",
     "summary": "Multi-level graph neural networks and reinforcement learning to model multimodal patient data and federated training.",
