@@ -28,6 +28,10 @@
       "title": "Events",
       "description": "Upcoming and past MEDomicsLab events, presentations, and community activities."
     },
+    "/community/posters": {
+      "title": "Posters",
+      "description": "Explore and download MEDomicsLab research posters presented at conferences, scientific days and research showcases."
+    },
     "/community/courses": {
       "title": "Courses",
       "description": "MEDomicsLab courses in medical imaging, machine learning, and scientific programming."

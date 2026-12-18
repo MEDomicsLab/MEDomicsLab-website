@@ -32,6 +32,10 @@
           "path": "/community/events"
         },
         {
+          "label": "Posters",
+          "path": "/community/posters"
+        },
+        {
           "label": "Courses",
           "path": "/community/courses"
         },

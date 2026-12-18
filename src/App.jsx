@@ -12,6 +12,7 @@ import TeamPage from "./pages/TeamPage/TeamPage.jsx";
 import TeamMemberDetail from "./pages/TeamMemberDetail/TeamMemberDetail.jsx";
 import NewsPage from "./pages/NewsPage/NewsPage.jsx";
 import EventsPage from "./pages/EventsPage/EventsPage.jsx";
+import PostersPage from "./pages/PostersPage/PostersPage.jsx";
 import CommunityContactPage from "./pages/CommunityContactPage/CommunityContactPage.jsx";
 import NewsDetailPage from "./pages/NewsDetailPage/NewsDetailPage.jsx";
 import CoursesPage from "./pages/CoursesPage/CoursesPage.jsx";
@@ -77,6 +78,7 @@ const App = () => {
         <Route path="/team/:slug" element={<TeamMemberDetail />} />
         <Route path="/community/news" element={<NewsPage />} />
         <Route path="/community/events/:slug?" element={<EventsPage />} />
+        <Route path="/community/posters" element={<PostersPage />} />
         <Route path="/community/courses" element={<CoursesPage />} />
         <Route path="/community/contact" element={<CommunityContactPage />} />
         <Route path="/community/news/:slug" element={<NewsDetailPage />} />
