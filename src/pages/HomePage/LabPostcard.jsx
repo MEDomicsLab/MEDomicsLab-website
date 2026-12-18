@@ -17,15 +17,6 @@ const loadImage = (src) =>
     image.src = src;
   });
 
-function cover(ctx, image) {
-  const ratio = Math.max(WIDTH / image.width, HEIGHT / image.height) * 1.18;
-  const w = image.width * ratio;
-  const h = image.height * ratio;
-  const x = Math.min(0, Math.max(WIDTH - w, WIDTH / 2 - 0.48 * w));
-  const y = Math.min(0, Math.max(HEIGHT - h, 560 - 0.52 * h));
-  ctx.drawImage(image, x, y, w, h);
-}
-
 function grain(ctx, strength) {
   let seed = 41;
   const random = () => {
@@ -67,9 +58,7 @@ function paint(canvas, draw, grainStrength = 1) {
 }
 
 function drawFront(ctx, photo, whiteLogo) {
-  ctx.fillStyle = "#596e64";
-  ctx.fillRect(0, 0, WIDTH, HEIGHT);
-  cover(ctx, photo);
+  ctx.drawImage(photo, 0, 0, WIDTH, HEIGHT);
   const gradient = ctx.createLinearGradient(0, 0, 0, 470);
   gradient.addColorStop(0, "rgba(0,0,0,.62)");
   gradient.addColorStop(1, "rgba(0,0,0,0)");
@@ -83,7 +72,7 @@ function drawFront(ctx, photo, whiteLogo) {
   ctx.fillText(homeData.brand.name, 440, 125);
   ctx.fillRect(440 + ctx.measureText(homeData.brand.name).width + 34, 47, 2, 142);
   ctx.drawImage(whiteLogo, 1235, 44, 155, 150);
-  ctx.fillStyle = "rgba(0,0,0,.38)";
+  ctx.fillStyle = "rgba(0,0,0,.58)";
   ctx.fillRect(0, 908, WIDTH, 92);
   ctx.fillStyle = "#f0e7d4";
   ctx.font = `400 27px ${FONT}`;
@@ -272,7 +261,7 @@ export default function LabPostcard({ paused, mission }) {
     <div className={`neue-postcard ${ready ? "is-ready" : ""}`}>
       <PostcardSide
         motion={motion}
-        label={`Postcard: Welcome to ${homeData.brand.name}, with the team in matching hoodies holding Québec flags.`}
+        label={`Postcard: Welcome to ${homeData.brand.name}. The team poses in front of Québec’s Rocher Percé, with a remote colleague’s portrait on a post in the shallows between the two groups.`}
       >
         <canvas ref={front} width={WIDTH} height={HEIGHT} />
       </PostcardSide>
