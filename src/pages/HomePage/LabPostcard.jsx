@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { createPortal } from "react-dom";
+import OpenCapsule from "../../components/OpenCapsule/OpenCapsule";
 import homeData from "../../data/home.json";
 import WavyFrame from "../../components/WavyFrame/WavyFrame.jsx";
 import { postcardSignature } from "./postcardSignature.js";
@@ -361,16 +361,7 @@ export default function LabPostcard({ paused, mission }) {
       >
         <canvas ref={back} width={WIDTH} height={HEIGHT} />
       </PostcardSide>
-      {ready &&
-        createPortal(
-          <span ref={capsule} className="neue-postcard-capsule" aria-hidden="true">
-            <svg viewBox="0 0 12 12">
-              <path d="M6 1.5v9M1.5 6h9" />
-            </svg>
-            Open postcard
-          </span>,
-          document.body
-        )}
+      {ready && <OpenCapsule capsule={capsule}>Open postcard</OpenCapsule>}
       {expanded && (
         <ExpandedPostcard
           postcard={expanded}

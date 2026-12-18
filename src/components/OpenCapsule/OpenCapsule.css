@@ -1,0 +1,51 @@
+.neue-postcard-capsule {
+  position: fixed;
+  z-index: 100;
+  top: 0;
+  left: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px 8px 11px;
+  border-radius: 999px;
+  background: rgb(18 18 18 / 72%);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  backdrop-filter: blur(14px) saturate(1.4);
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 12%),
+    0 8px 24px rgb(0 0 0 / 35%);
+  color: #fff;
+  font:
+    400 13px/1 "PPnMTL",
+    sans-serif;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(var(--cx, 0), var(--cy, 0), 0) translate(14px, 14px) scale(0.86);
+  transform-origin: 0 0;
+  transition:
+    opacity 180ms ease,
+    transform 260ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.neue-postcard-capsule.is-shown {
+  opacity: 1;
+  transform: translate3d(var(--cx, 0), var(--cy, 0), 0) translate(14px, 14px) scale(1);
+}
+.neue-postcard-capsule svg {
+  width: 11px;
+  height: 11px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-width: 1.6;
+}
+@media (hover: none) {
+  .neue-postcard-capsule {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .neue-postcard-capsule {
+    transition: none;
+  }
+}
