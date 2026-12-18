@@ -1,7 +1,9 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import homeData from "../../data/home.json";
 import WavyFrame from "../../components/WavyFrame/WavyFrame.jsx";
 import { postcardSignature } from "./postcardSignature.js";
+import ExpandedPostcard from "./ExpandedPostcard.jsx";
 
 const WIDTH = 1500;
 const HEIGHT = 1000;
@@ -138,7 +140,7 @@ function rollingFooter(ctx) {
     const wordIndex = Math.floor(elapsed / 3000) % words.length;
     const transition = Math.max(0, ((elapsed % 3000) - 2350) / 650);
     const frameKey = transition === 0 ? `${wordIndex}` : `${elapsed}`;
-    if (frameKey === lastFrame) return;
+    if (frameKey === lastFrame) return false;
     lastFrame = frameKey;
     ctx.putImageData(paper, 1120, 922);
     ctx.save();
@@ -166,12 +168,27 @@ function rollingFooter(ctx) {
     drawWord(words[wordIndex], false);
     if (transition > 0) drawWord(words[(wordIndex + 1) % words.length], true);
     ctx.restore();
+    return true;
   };
 }
 
-function PostcardSide({ children, label, motion, wavy = false }) {
+function PostcardSide({
+  children,
+  label,
+  motion,
+  capsule,
+  onOpen,
+  disabled,
+  expanded,
+  wavy = false,
+}) {
   const tilt = useRef(null);
   const move = (event) => {
+    if (event.pointerType === "mouse" && !disabled && !expanded) {
+      capsule.current?.style.setProperty("--cx", `${event.clientX}px`);
+      capsule.current?.style.setProperty("--cy", `${event.clientY}px`);
+      capsule.current?.classList.add("is-shown");
+    }
     if (!motion.current || event.pointerType === "touch") return;
     const rect = tilt.current.getBoundingClientRect();
     const x = (event.clientX - rect.left) / rect.width - 0.5;
@@ -179,20 +196,34 @@ function PostcardSide({ children, label, motion, wavy = false }) {
     tilt.current.style.transform = `perspective(500px) rotateX(${(y * 2 * TILT_DEGREES).toFixed(3)}deg) rotateY(${(-x * 2 * TILT_DEGREES).toFixed(3)}deg)`;
   };
   const reset = () => {
+    capsule.current?.classList.remove("is-shown");
     tilt.current.style.transform = "";
   };
-  const Surface = wavy ? WavyFrame : "div";
   return (
-    <div
+    <button
       ref={tilt}
+      type="button"
       className="neue-postcard-side"
-      role="img"
-      aria-label={label}
+      disabled={disabled}
+      aria-label={`Open postcard. ${label}`}
+      aria-haspopup="dialog"
+      aria-expanded={expanded}
+      onClick={() => {
+        reset();
+        onOpen();
+      }}
       onPointerMove={move}
       onPointerLeave={reset}
+      onPointerCancel={reset}
     >
-      <Surface className="neue-postcard-surface">{children}</Surface>
-    </div>
+      {wavy ? (
+        <WavyFrame as="span" className="neue-postcard-surface">
+          {children}
+        </WavyFrame>
+      ) : (
+        <span className="neue-postcard-surface">{children}</span>
+      )}
+    </button>
   );
 }
 
@@ -200,7 +231,36 @@ export default function LabPostcard({ paused, mission }) {
   const front = useRef(null);
   const back = useRef(null);
   const motion = useRef(false);
+  const capsule = useRef(null);
+  const expandedCanvas = useRef(null);
+  const signature = useRef(null);
+  const expandedSide = useRef(null);
+  const updatePlayback = useRef(null);
   const [ready, setReady] = useState(false);
+  const [expanded, setExpanded] = useState(null);
+  const dismiss = useCallback(() => setExpanded(null), []);
+  const frontLabel = `${frontData.headingLines.join(" ")} ${homeData.brand.name}. ${frontData.photoDescription} ${frontData.dateAndLocation}. ${frontData.universities}.`;
+  const backLabel = `${backData.sender}. ${backData.missionHeading}. ${mission} Signed ${homeData.brand.name}. ${backData.vision} ${backData.footerWords.join(". ")}.`;
+
+  const open = (side) => {
+    if (side === "back") signature.current?.(0, false);
+    setExpanded({
+      initialSide: side,
+      side,
+      front: { source: front.current.closest("button"), canvas: front.current, label: frontLabel },
+      back: { source: back.current.closest("button"), canvas: back.current, label: backLabel },
+    });
+  };
+
+  const navigate = (side) => {
+    if (side === "back") signature.current?.(0, false);
+    setExpanded((current) => ({ ...current, side }));
+  };
+
+  useEffect(() => {
+    expandedSide.current = expanded?.side;
+    updatePlayback.current?.();
+  }, [expanded?.side]);
 
   useEffect(() => {
     const reducedMotion = window.matchMedia(REDUCED_MOTION_QUERY);
@@ -232,25 +292,37 @@ export default function LabPostcard({ paused, mission }) {
       );
       const drawFooter = rollingFooter(backContext);
       const sign = postcardSignature(backContext);
+      signature.current = sign;
       sign(0, motion.current);
       drawFooter(0);
       setReady(true);
 
       let elapsed = 0;
       let previous = null;
+      let visible = false;
       const tick = (time) => {
         if (previous !== null && motion.current) elapsed += Math.min(time - previous, 100);
         previous = time;
         sign(elapsed, motion.current);
-        drawFooter(elapsed);
+        if (drawFooter(elapsed) && expandedCanvas.current?.dataset.side === "back") {
+          expandedCanvas.current.getContext("2d").drawImage(back.current, 0, 0);
+        }
         frame = requestAnimationFrame(tick);
+      };
+      updatePlayback.current = () => {
+        if (visible || expandedSide.current === "back") {
+          if (!frame) frame = requestAnimationFrame(tick);
+        } else {
+          cancelAnimationFrame(frame);
+          frame = 0;
+          previous = null;
+        }
       };
       const threshold = 0.8;
       observer = new IntersectionObserver(
         ([entry]) => {
-          cancelAnimationFrame(frame);
-          previous = null;
-          if (entry.intersectionRatio >= threshold) frame = requestAnimationFrame(tick);
+          visible = entry.intersectionRatio >= threshold;
+          updatePlayback.current();
         },
         { threshold }
       );
@@ -259,6 +331,8 @@ export default function LabPostcard({ paused, mission }) {
     setup().catch(() => {});
     return () => {
       cancelled = true;
+      signature.current = null;
+      updatePlayback.current = null;
       cancelAnimationFrame(frame);
       observer?.disconnect();
     };
@@ -268,17 +342,44 @@ export default function LabPostcard({ paused, mission }) {
     <div className={`neue-postcard ${ready ? "is-ready" : ""}`}>
       <PostcardSide
         motion={motion}
-        label={`${frontData.headingLines.join(" ")} ${homeData.brand.name}. ${frontData.photoDescription} ${frontData.dateAndLocation}. ${frontData.universities}.`}
+        capsule={capsule}
+        label={frontLabel}
+        disabled={!ready}
+        expanded={expanded?.side === "front"}
+        onOpen={() => open("front")}
       >
         <canvas ref={front} width={WIDTH} height={HEIGHT} />
       </PostcardSide>
       <PostcardSide
         motion={motion}
+        capsule={capsule}
         wavy
-        label={`${backData.sender}. ${backData.missionHeading}. ${mission} Signed ${homeData.brand.name}. ${backData.vision} ${backData.footerWords.join(". ")}.`}
+        label={backLabel}
+        disabled={!ready}
+        expanded={expanded?.side === "back"}
+        onOpen={() => open("back")}
       >
         <canvas ref={back} width={WIDTH} height={HEIGHT} />
       </PostcardSide>
+      {ready &&
+        createPortal(
+          <span ref={capsule} className="neue-postcard-capsule" aria-hidden="true">
+            <svg viewBox="0 0 12 12">
+              <path d="M6 1.5v9M1.5 6h9" />
+            </svg>
+            Open postcard
+          </span>,
+          document.body
+        )}
+      {expanded && (
+        <ExpandedPostcard
+          postcard={expanded}
+          motion={motion}
+          canvasRef={expandedCanvas}
+          onDismiss={dismiss}
+          onNavigate={navigate}
+        />
+      )}
     </div>
   );
 }
