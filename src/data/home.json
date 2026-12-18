@@ -13,6 +13,23 @@
     "text": "We advance precision medicine by building open-source, clinically grounded AI tools and methods spanning medical imaging, multimodal predictive modeling, and privacy-aware collaboration."
   },
   "sections": {
+    "postcards": {
+      "front": {
+        "headingLines": ["Welcome", "to"],
+        "photo": "/images/homepage-neue/postcard-team.webp",
+        "photoDescription": "The team poses in front of Québec’s Rocher Percé, with a remote colleague’s portrait on a post in the shallows between the two groups.",
+        "dateAndLocation": "17th December @ Sherbrooke, QC, Canada",
+        "universities": "McGill & USherbrooke"
+      },
+      "back": {
+        "sender": "Cedars Cancer Centre · Montréal, QC",
+        "missionHeading": "Our mission",
+        "vision": "A shared vision for precision medicine.",
+        "footerWords": ["Open science", "Open source"],
+        "stampTexture": "/images/homepage-neue/branding-blue-texture.webp",
+        "paperTexture": "/images/homepage-neue/paper-texture.webp"
+      }
+    },
     "ecosystem": {
       "apps": [
         {

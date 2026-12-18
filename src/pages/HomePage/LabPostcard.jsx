@@ -7,10 +7,7 @@ const WIDTH = 1500;
 const HEIGHT = 1000;
 const FONT = '"PPnMTL"';
 const FOOTER_FONT = `400 32px ${FONT}`;
-const PHOTO = "/images/homepage-neue/postcard-team.webp";
-const PHOTO_LOCATION = "17th December @ Sherbrooke, QC, Canada";
-const UNIVERSITIES = "McGill & USherbrooke";
-const VISION = "A shared vision for precision medicine.";
+const { front: frontData, back: backData } = homeData.sections.postcards;
 const TILT_DEGREES = 1;
 const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
 
@@ -71,8 +68,8 @@ function drawFront(ctx, photo, whiteLogo) {
   ctx.fillRect(0, 0, WIDTH, HEIGHT);
   ctx.fillStyle = "#f0e7d4";
   ctx.font = `400 76px ${FONT}`;
-  ctx.fillText("Welcome", 55, 105);
-  ctx.fillText("to", 55, 180);
+  ctx.fillText(frontData.headingLines[0], 55, 105);
+  ctx.fillText(frontData.headingLines[1], 55, 180);
   ctx.font = `400 92px ${FONT}`;
   ctx.fillText(homeData.brand.name, 440, 125);
   ctx.fillRect(440 + ctx.measureText(homeData.brand.name).width + 34, 47, 2, 142);
@@ -81,9 +78,9 @@ function drawFront(ctx, photo, whiteLogo) {
   ctx.fillRect(0, 908, WIDTH, 92);
   ctx.fillStyle = "#f0e7d4";
   ctx.font = FOOTER_FONT;
-  ctx.fillText(PHOTO_LOCATION, 55, 962);
+  ctx.fillText(frontData.dateAndLocation, 55, 962);
   ctx.textAlign = "right";
-  ctx.fillText(UNIVERSITIES, WIDTH - 55, 962);
+  ctx.fillText(frontData.universities, WIDTH - 55, 962);
 }
 
 function drawBack(ctx, mission, whiteLogo, bluePaper, paperGrain) {
@@ -91,7 +88,7 @@ function drawBack(ctx, mission, whiteLogo, bluePaper, paperGrain) {
   ctx.fillRect(0, 0, WIDTH, HEIGHT);
   ctx.fillStyle = "#25251f";
   ctx.font = `400 28px ${FONT}`;
-  ctx.fillText("Cedars Cancer Centre · Montréal, QC", 58, 80);
+  ctx.fillText(backData.sender, 58, 80);
   ctx.save();
   ctx.beginPath();
   ctx.rect(1190, 55, 235, 260);
@@ -120,7 +117,7 @@ function drawBack(ctx, mission, whiteLogo, bluePaper, paperGrain) {
   ctx.fillText(homeData.brand.name, 1210, 85);
   ctx.fillStyle = "#1a1a1a";
   ctx.font = `400 34px ${FONT}`;
-  ctx.fillText("Our mission", 60, 290);
+  ctx.fillText(backData.missionHeading, 60, 290);
   ctx.font = `400 66px ${FONT}`;
   drawLines(ctx, mission, 60, 405, 1260, 75);
   ctx.strokeStyle = "#989386";
@@ -130,11 +127,11 @@ function drawBack(ctx, mission, whiteLogo, bluePaper, paperGrain) {
   ctx.lineTo(1442, 904);
   ctx.stroke();
   ctx.font = FOOTER_FONT;
-  ctx.fillText(VISION, 58, 958);
+  ctx.fillText(backData.vision, 58, 958);
 }
 
 function rollingFooter(ctx) {
-  const words = ["Open science", "Open source"];
+  const words = backData.footerWords;
   const paper = ctx.getImageData(1120, 922, 325, 58);
   let lastFrame = "";
   return (elapsed) => {
@@ -223,10 +220,10 @@ export default function LabPostcard({ paused, mission }) {
     async function setup() {
       await document.fonts.load(`400 60px ${FONT}`);
       const [photo, whiteLogo, bluePaper, paperGrain] = await Promise.all([
-        loadImage(PHOTO),
+        loadImage(frontData.photo),
         loadImage(homeData.brand.lightLogoUrl),
-        loadImage("/images/homepage-neue/branding-blue-texture.webp"),
-        loadImage("/images/homepage-neue/paper-texture.webp"),
+        loadImage(backData.stampTexture),
+        loadImage(backData.paperTexture),
       ]);
       if (cancelled) return;
       paint(front.current, (ctx) => drawFront(ctx, photo, whiteLogo), 0.3);
@@ -271,14 +268,14 @@ export default function LabPostcard({ paused, mission }) {
     <div className={`neue-postcard ${ready ? "is-ready" : ""}`}>
       <PostcardSide
         motion={motion}
-        label={`Postcard: Welcome to ${homeData.brand.name}. The team poses in front of Québec’s Rocher Percé, with a remote colleague’s portrait on a post in the shallows between the two groups. ${PHOTO_LOCATION}. ${UNIVERSITIES}.`}
+        label={`${frontData.headingLines.join(" ")} ${homeData.brand.name}. ${frontData.photoDescription} ${frontData.dateAndLocation}. ${frontData.universities}.`}
       >
         <canvas ref={front} width={WIDTH} height={HEIGHT} />
       </PostcardSide>
       <PostcardSide
         motion={motion}
         wavy
-        label={`Back of the postcard. Our mission: ${mission} Signed ${homeData.brand.name}. ${VISION} Open science. Open source.`}
+        label={`${backData.sender}. ${backData.missionHeading}. ${mission} Signed ${homeData.brand.name}. ${backData.vision} ${backData.footerWords.join(". ")}.`}
       >
         <canvas ref={back} width={WIDTH} height={HEIGHT} />
       </PostcardSide>
