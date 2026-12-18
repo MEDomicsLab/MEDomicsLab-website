@@ -1,0 +1,96 @@
+.evcal-dock,
+.poster-dock {
+  --bar-bg: #262626;
+  --bar-shadow: 0 4px 8px rgb(0 0 0 / 35%), inset 0 0 0 1px rgb(255 255 255 / 5%);
+  --bar-ink: #ededed;
+  --bar-hover: rgb(255 255 255 / 8%);
+  --handle-bg: var(--neue-paper);
+  --handle-ink: #1a1a1a;
+}
+.evcal-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 2px;
+  border-radius: 50px;
+  background: var(--bar-bg);
+  box-shadow: var(--bar-shadow);
+  color: var(--bar-ink);
+  user-select: none;
+}
+.evcal-bar-button {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 100%;
+  border: 0;
+  border-radius: 50px;
+  background: none;
+  color: inherit;
+  transition:
+    background 0.2s,
+    opacity 0.2s;
+}
+.evcal-bar-button:not(:disabled):hover {
+  background: var(--bar-hover);
+}
+.evcal-bar-button:disabled {
+  opacity: 0.2;
+  cursor: default;
+}
+.evcal-bar-track {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  margin: 0 10px;
+}
+.evcal-bar-thumb {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 30px;
+  cursor: grab;
+  touch-action: pan-y;
+  outline: none;
+}
+.evcal-bar-thumb:active {
+  cursor: grabbing;
+}
+.neue-interior-layout .evcal-bar-thumb:focus-visible,
+.neue-interior-layout .evcal-bar-button:focus-visible {
+  outline: 2px solid var(--bar-ink);
+  outline-offset: 2px;
+}
+.evcal-bar-handle {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 30px;
+  background: var(--handle-bg);
+}
+.evcal-bar-labels {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 300%;
+}
+.evcal-bar-label {
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  justify-content: center;
+  color: var(--handle-ink);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}

@@ -6,6 +6,7 @@ import { getLenis } from "../../lib/lenis";
 import CalendarCard from "./CalendarCard.jsx";
 import EventModal from "./EventModal.jsx";
 import TypeFilter from "./TypeFilter.jsx";
+import useTimelineScroll from "../../components/Timeline/useTimelineScroll";
 import ZoomBar from "./ZoomBar.jsx";
 import {
   DAYS,
@@ -17,7 +18,6 @@ import {
 import "./EventsPage.css";
 
 const SEEN_KEY = "medomicslab:events-seen";
-const WHEEL_LERP = 0.14;
 
 const initialScroll = (scroller, columnId) => {
   const column = columnId && document.getElementById(`evcal-col-${columnId}`);
@@ -55,71 +55,6 @@ function useSeenEvents() {
   return [seen, markSeen];
 }
 
-function useTimelineScroll(scrollerRef, locked) {
-  const glide = useRef({ target: 0, frame: 0 });
-  const lockedRef = useRef(locked);
-  lockedRef.current = locked;
-
-  const scrollTo = useCallback(
-    (x, { immediate = false } = {}) => {
-      const scroller = scrollerRef.current;
-      if (!scroller) return;
-      const state = glide.current;
-      const max = scroller.scrollWidth - scroller.clientWidth;
-      state.target = Math.max(0, Math.min(max, x));
-      const instant = immediate || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (instant) {
-        cancelAnimationFrame(state.frame);
-        state.frame = 0;
-        scroller.scrollLeft = state.target;
-        return;
-      }
-      if (state.frame) return;
-      const step = () => {
-        const current = scroller.scrollLeft;
-        const next = current + (state.target - current) * WHEEL_LERP;
-        if (Math.abs(state.target - next) < 0.5) {
-          scroller.scrollLeft = state.target;
-          state.frame = 0;
-          return;
-        }
-        scroller.scrollLeft = next;
-        state.frame = requestAnimationFrame(step);
-      };
-      state.frame = requestAnimationFrame(step);
-    },
-    [scrollerRef]
-  );
-
-  useEffect(() => {
-    const scroller = scrollerRef.current;
-    if (!scroller) return undefined;
-    const state = glide.current;
-    const onWheel = (event) => {
-      if (event.ctrlKey || lockedRef.current || window.scrollY > 1) return;
-      const horizontal = Math.abs(event.deltaX) > Math.abs(event.deltaY);
-      const unit = event.deltaMode === 1 ? 32 : event.deltaMode === 2 ? scroller.clientWidth : 1;
-      const delta = (horizontal ? event.deltaX : event.deltaY) * unit;
-      const max = scroller.scrollWidth - scroller.clientWidth;
-      if (!state.frame) state.target = scroller.scrollLeft;
-      if (!delta || (delta > 0 && state.target >= max - 1) || (delta < 0 && state.target <= 1)) {
-        return;
-      }
-      event.preventDefault();
-      event.stopPropagation();
-      scrollTo(state.target + delta);
-    };
-    scroller.addEventListener("wheel", onWheel, { passive: false });
-    return () => {
-      scroller.removeEventListener("wheel", onWheel);
-      cancelAnimationFrame(state.frame);
-      state.frame = 0;
-    };
-  }, [scrollerRef, scrollTo]);
-
-  return scrollTo;
-}
-
 function EventsCalendar({ activeSlug }) {
   const navigate = useNavigate();
   const location = useLocation();
@@ -143,7 +78,7 @@ function EventsCalendar({ activeSlug }) {
   const [modal, setModal] = useState(() =>
     activeSlug ? { slug: activeSlug, landed: true, id: 0 } : null
   );
-  const scrollTo = useTimelineScroll(scrollerRef, Boolean(modal));
+  const scrollTo = useTimelineScroll(scrollerRef, { locked: Boolean(modal) });
   const [firstColumn] = useState(() =>
     activeSlug
       ? columns.find((column) => column.cards.some(({ event }) => event.slug === activeSlug))

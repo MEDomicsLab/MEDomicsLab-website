@@ -1,9 +1,8 @@
-import { useEffect, useRef } from "react";
-import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import TimelineTrack from "../../components/Timeline/TimelineTrack.jsx";
+import { motion } from "framer-motion";
 import { ZOOM_LEVELS } from "./eventsCalendar";
 
 const SPRING = { type: "spring", stiffness: 200, damping: 16 };
-const MIN_THUMB = 84;
 
 const MinusIcon = () => (
   <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" aria-hidden="true">
@@ -24,69 +23,6 @@ const PlusIcon = () => (
 );
 
 export default function ZoomBar({ scrollerRef, scrollTo, zoom, onZoom, layoutKey }) {
-  const trackRef = useRef(null);
-  const thumbRef = useRef(null);
-  const metrics = useRef({ ratio: 1, max: 0, free: 0 });
-  const drag = useRef(null);
-  const thumbTarget = useMotionValue(100);
-  const xTarget = useMotionValue(0);
-  const thumb = useSpring(thumbTarget, SPRING);
-  const x = useSpring(xTarget, SPRING);
-  const width = useTransform(thumb, (value) => `${value}%`);
-  const settled = useRef(false);
-
-  useEffect(() => {
-    const scroller = scrollerRef.current;
-    const track = trackRef.current;
-    if (!scroller || !track) return undefined;
-    const measure = () => {
-      const max = Math.max(0, scroller.scrollWidth - scroller.clientWidth);
-      const visible = scroller.scrollWidth
-        ? Math.min(1, scroller.clientWidth / scroller.scrollWidth)
-        : 1;
-      const ratio = track.clientWidth
-        ? Math.min(1, Math.max(visible, MIN_THUMB / track.clientWidth))
-        : visible;
-      const free = track.clientWidth * (1 - ratio);
-      const progress = max > 0 ? scroller.scrollLeft / max : 0;
-      metrics.current = { ratio, max, free };
-      thumbTarget.set(ratio * 100);
-      xTarget.set(progress * free);
-      thumbRef.current?.setAttribute("aria-valuenow", String(Math.round(progress * 100)));
-      if (!settled.current && track.clientWidth > 0) {
-        settled.current = true;
-        thumb.jump(ratio * 100);
-        x.jump(xTarget.get());
-      }
-    };
-    measure();
-    scroller.addEventListener("scroll", measure, { passive: true });
-    const observer = new ResizeObserver(measure);
-    observer.observe(scroller);
-    observer.observe(track);
-    if (scroller.firstElementChild) observer.observe(scroller.firstElementChild);
-    return () => {
-      scroller.removeEventListener("scroll", measure);
-      observer.disconnect();
-    };
-  }, [scrollerRef, layoutKey, thumb, thumbTarget, x, xTarget]);
-
-  const startDrag = (event) => {
-    if (event.button !== 0) return;
-    const scroller = scrollerRef.current;
-    const { max, free } = metrics.current;
-    if (!scroller || max <= 0 || free <= 0) return;
-    drag.current = { pointer: event.clientX, scroll: scroller.scrollLeft, perPixel: max / free };
-    event.currentTarget.setPointerCapture(event.pointerId);
-  };
-  const moveDrag = (event) => {
-    if (!drag.current) return;
-    const { pointer, scroll, perPixel } = drag.current;
-    scrollTo(scroll + (event.clientX - pointer) * perPixel, { immediate: true });
-  };
-  const endDrag = () => {
-    drag.current = null;
-  };
   const stepScroll = (event) => {
     const scroller = scrollerRef.current;
     if (!scroller) return;
@@ -116,42 +52,28 @@ export default function ZoomBar({ scrollerRef, scrollTo, zoom, onZoom, layoutKey
       >
         <MinusIcon />
       </button>
-      <div ref={trackRef} className="evcal-bar-track">
+      <TimelineTrack
+        scrollerRef={scrollerRef}
+        scrollTo={scrollTo}
+        layoutKey={layoutKey}
+        controls="evcal-scroller"
+        label={`Timeline position, showing ${level.toLowerCase()}`}
+        onKeyDown={stepScroll}
+      >
         <motion.div
-          className="evcal-bar-thumb"
-          style={{ x, width }}
-          role="scrollbar"
-          aria-controls="evcal-scroller"
-          aria-orientation="horizontal"
-          aria-label={`Timeline position, showing ${level.toLowerCase()}`}
-          aria-valuemin={0}
-          aria-valuemax={100}
-          aria-valuenow={100}
-          ref={thumbRef}
-          tabIndex={0}
-          onPointerDown={startDrag}
-          onPointerMove={moveDrag}
-          onPointerUp={endDrag}
-          onPointerCancel={endDrag}
-          onKeyDown={stepScroll}
+          className="evcal-bar-labels"
+          initial={false}
+          animate={{ top: `${-zoom * 100}%` }}
+          transition={SPRING}
+          aria-hidden="true"
         >
-          <div className="evcal-bar-handle">
-            <motion.div
-              className="evcal-bar-labels"
-              initial={false}
-              animate={{ top: `${-zoom * 100}%` }}
-              transition={SPRING}
-              aria-hidden="true"
-            >
-              {ZOOM_LEVELS.map((label) => (
-                <div key={label} className="evcal-bar-label">
-                  {label}
-                </div>
-              ))}
-            </motion.div>
-          </div>
+          {ZOOM_LEVELS.map((label) => (
+            <div key={label} className="evcal-bar-label">
+              {label}
+            </div>
+          ))}
         </motion.div>
-      </div>
+      </TimelineTrack>
       <button
         type="button"
         className="evcal-bar-button"
