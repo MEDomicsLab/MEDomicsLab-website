@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import BrandName from "../../components/BrandName/BrandName.jsx";
-import { PersonAvatar } from "../EventsPage/CalendarCard.jsx";
+import { PersonAvatar } from "../../components/AvatarStack/AvatarStack";
 import { eventDateLabel, eventPeople } from "../EventsPage/eventsCalendar";
 import "../EventsPage/EventsPage.css";
 

@@ -1,0 +1,31 @@
+.evcal-bubble {
+  position: relative;
+  display: inline-flex;
+  margin-left: -8px;
+  border-radius: 50%;
+  background: var(--card-bg);
+  box-shadow: 0 0 0 2px var(--card-bg);
+  will-change: transform;
+}
+.evcal-bubble:first-child {
+  margin-left: 0;
+}
+.evcal-avatar {
+  display: block;
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  overflow: hidden;
+  border-radius: 50%;
+}
+.evcal-bubble.is-count {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  font-size: 11px;
+  font-weight: 600;
+  background: color-mix(in srgb, var(--card-ink) 18%, var(--card-bg));
+  color: var(--card-ink);
+}

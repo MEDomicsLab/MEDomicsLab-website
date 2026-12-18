@@ -1,70 +1,12 @@
 import { memo, useEffect, useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import AvatarImage from "../../components/AvatarImage/AvatarImage.jsx";
+import AvatarStack from "../../components/AvatarStack/AvatarStack";
 import BrandName from "../../components/BrandName/BrandName.jsx";
-import LabAvatar from "../../components/LabAvatar/LabAvatar.jsx";
 import { LAYOUT_TRANSITION, eventDateLabel, eventPeople } from "./eventsCalendar";
 
 const MAX_BUBBLES = 4;
-const BUBBLE_SIZE = 30;
-const OVERLAP = 8;
-const GAP = 4;
-const SPREAD_SPRING = { type: "spring", stiffness: 150, damping: 22, mass: 0.9 };
-
 const lastSpans = new Map();
-
-export function PersonAvatar({ person }) {
-  if (person.member?.image) {
-    return (
-      <AvatarImage
-        src={person.member.image}
-        alt=""
-        size={BUBBLE_SIZE}
-        className="evcal-avatar"
-        loading="lazy"
-      />
-    );
-  }
-  return <LabAvatar size={BUBBLE_SIZE} className="evcal-avatar" />;
-}
-
-function CardPeople({ people, open }) {
-  const reduced = useReducedMotion();
-  const shown = people.slice(0, people.length > MAX_BUBBLES ? MAX_BUBBLES - 1 : MAX_BUBBLES);
-  const extra = people.length - shown.length;
-  const count = shown.length + (extra > 0 ? 1 : 0);
-  const step = open ? OVERLAP + GAP : 0;
-  const transition = (index) =>
-    reduced
-      ? { duration: 0 }
-      : { ...SPREAD_SPRING, delay: (open ? index : count - 1 - index) * 0.035 };
-  const bubbles = [
-    ...shown.map((person) => ({ key: person.name, content: <PersonAvatar person={person} /> })),
-    ...(extra > 0 ? [{ key: "extra", count: true, content: `+${extra}` }] : []),
-  ];
-  return (
-    <motion.span
-      className="evcal-card-people"
-      initial={false}
-      animate={{ "--trail": `${(count - 1) * step}px` }}
-      transition={transition(count - 1)}
-      aria-hidden="true"
-    >
-      {bubbles.map((bubble, index) => (
-        <motion.span
-          key={bubble.key}
-          className={bubble.count ? "evcal-bubble is-count" : "evcal-bubble"}
-          initial={false}
-          animate={{ x: index * step }}
-          transition={transition(index)}
-        >
-          {bubble.content}
-        </motion.span>
-      ))}
-    </motion.span>
-  );
-}
 
 function CardPrints({ prints, late }) {
   return (
@@ -144,7 +86,14 @@ function CalendarCard({ event, lane, row, span, seen, hidden, registerCard }) {
             draggable={false}
           />
         )}
-        {people.length > 0 && <CardPeople people={people} open={open} />}
+        {people.length > 0 && (
+          <AvatarStack
+            className="evcal-card-people"
+            people={people}
+            open={open}
+            limit={MAX_BUBBLES}
+          />
+        )}
       </Link>
     </motion.div>
   );
