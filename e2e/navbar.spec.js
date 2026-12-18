@@ -11,6 +11,7 @@ const mainLinks = [
 const communityLinks = [
   ["News", "/community/news"],
   ["Events", "/community/events"],
+  ["Posters", "/community/posters"],
   ["Courses", "/community/courses"],
 ];
 

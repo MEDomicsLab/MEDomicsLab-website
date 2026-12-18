@@ -8,6 +8,7 @@ const routes = [
   "/team",
   "/community/news",
   "/community/events",
+  "/community/posters",
   "/community/courses",
   "/community/contact",
 ];
