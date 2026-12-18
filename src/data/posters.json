@@ -1,0 +1,178 @@
+[
+  {
+    "title": "Agentic Artificial Intelligence for Precision Medicine Research with MEDomics",
+    "date": "2026-12-10",
+    "venue": "RI-MUHC Research Showcase",
+    "authors": ["Simon Provost", "Martin Vallières"],
+    "image": "/images/albums/2026-12-10/simon-provost-agentic-ai-medomics-poster.webp",
+    "pdf": "/publications/posters/2026-ri-muhc-provost.pdf",
+    "width": 3072,
+    "height": 4096
+  },
+  {
+    "title": "Cross-examining medical AI: an agentic framework for verifiable prognosis in pathology",
+    "date": "2026-11-25",
+    "venue": "CTR Horizons",
+    "authors": ["Juan Duran", "Shirin A. Enger", "Martin Vallières"],
+    "image": "/images/posters/2026-ctr-horizons-duran.webp",
+    "pdf": "/publications/posters/2026-ctr-horizons-duran.pdf",
+    "width": 1728,
+    "height": 1920
+  },
+  {
+    "title": "An Interface for Confidence-Aware Predictive Model Evaluation: Integrating MED3pa into MEDomics Platform",
+    "date": "2026-08-13",
+    "venue": "RI-MUHC Summer Research Day",
+    "authors": ["Thanh-Tri Nguyen", "Olivier Lefebvre", "Martin Vallières"],
+    "image": "/images/posters/2026-ri-muhc-nguyen.webp",
+    "pdf": "/publications/2026-08-13-ri-muhc-summer-student-research-day/1-05-thanh-tri-nguyen.pdf",
+    "width": 1920,
+    "height": 1420
+  },
+  {
+    "title": "Multimodal AI: Reconstructing and Benchmarking the INSPECT Framework",
+    "date": "2026-08-13",
+    "venue": "RI-MUHC Summer Research Day",
+    "authors": ["Steven Ravary", "Hakima Laribi", "Martin Vallières"],
+    "image": "/images/posters/2026-ri-muhc-ravary.webp",
+    "pdf": "/publications/2026-08-13-ri-muhc-summer-student-research-day/2-14-steven-ravary.pdf",
+    "width": 1920,
+    "height": 1420
+  },
+  {
+    "title": "Simpler Radiomics Can Be Enough: Identifying the Minimal Feature Complexity Required for Accurate Prediction",
+    "date": "2026-08-07",
+    "venue": "LDI Conference",
+    "authors": ["Mahdi Loutfi", "Martin Vallières"],
+    "image": "/images/posters/2026-ldi-loutfi.webp",
+    "pdf": "/publications/2026-08-07-ldi-conference/loutfi-mahdi-ldi-2026-poster.pdf",
+    "width": 1440,
+    "height": 1920
+  },
+  {
+    "title": "Whole Slide Image Interpretability Agent for Translational Integration in Radiotherapy",
+    "date": "2026-05-15",
+    "endDate": "2026-05-19",
+    "venue": "ESTRO",
+    "authors": ["Juan Duran", "Shirin A. Enger", "Martin Vallières"],
+    "image": "/images/posters/2026-estro-duran.webp",
+    "pdf": "/publications/posters/2026-estro-duran.pdf",
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "title": "Rendre l’IA plus humble",
+    "date": "2026-04-29",
+    "venue": "Kaféfak",
+    "presenters": ["Olivier Lefebvre"],
+    "image": "/images/posters/2026-kafefak-lefebvre.webp",
+    "pdf": "/publications/2026-first-med3pa-presentation/Lefebvre_olivier_kafefak_2026.pdf",
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "title": "MEDfl: A Collaborative Framework for Federated Learning in Medicine",
+    "date": "2026-03-30",
+    "venue": "RSN Scientific Days",
+    "authors": [
+      "Ouael Nedjem Eddine SAHBI",
+      "Hithem Lamri",
+      "Bessam Abdulrazak",
+      "Martin Vallières"
+    ],
+    "image": "/images/posters/2026-rsn-sahbi.webp",
+    "pdf": "/publications/posters/2026-rsn-sahbi.pdf",
+    "width": 1440,
+    "height": 1920
+  },
+  {
+    "title": "MEDfl: A Collaborative Framework for Federated Learning in Medicine",
+    "date": "2025-11-14",
+    "venue": "T-CAIREM",
+    "authors": [
+      "Ouael Nedjem Eddine SAHBI",
+      "Hithem Lamri",
+      "Bessam Abdulrazak",
+      "Martin Vallières"
+    ],
+    "image": "/images/posters/2025-tcairem-sahbi.webp",
+    "pdf": "/publications/posters/2025-tcairem-sahbi.pdf",
+    "width": 1440,
+    "height": 1920
+  },
+  {
+    "title": "Laboratoire de recherche MEDomics-UdeS — L’intelligence artificielle pour la médecine de précision",
+    "date": "2023-01-19",
+    "team": [
+      "Martin Vallières",
+      "Andréanne Allaire",
+      "Mahdi Loutfi",
+      "Sarah Denis",
+      "Brahim Fakri",
+      "Hithem Lamri",
+      "Hakima Laribi",
+      "Alexandre Ayotte",
+      "Teodora Boblea Podasca",
+      "Nicolas Longchamps",
+      "Olivier Lefebvre",
+      "Nicolas Raymond",
+      "Maxence Larose",
+      "Guillaume Blain"
+    ],
+    "image": "/images/posters/2023-medomics-udes.webp",
+    "pdf": "/publications/posters/2023-medomics-udes.pdf",
+    "width": 1920,
+    "height": 1280
+  },
+  {
+    "title": "Évaluation systématique de la robustesse et du potentiel d’exploitation des caractéristiques radiomiques en imagerie par résonance magnétique",
+    "date": "2022-10-27",
+    "authors": ["Andréanne Allaire", "Yannick Lemaréchal", "Philippe Després", "Martin Vallières"],
+    "image": "/images/posters/2022-radiomique-allaire.webp",
+    "pdf": "/publications/posters/2022-radiomique-allaire.pdf",
+    "width": 1359,
+    "height": 1920
+  },
+  {
+    "title": "Un logiciel conforme aux standards internationaux pour l’analyse radiomique d’images médicales",
+    "date": "2022-10-20",
+    "venue": "CIRIUS Scientific Day",
+    "presenters": ["Mahdi Loutfi"],
+    "supervisors": ["Martin Vallières", "Martin Lepage"],
+    "image": "/images/posters/2022-cirius-loutfi.webp",
+    "pdf": "/publications/posters/2022-cirius-loutfi.pdf",
+    "width": 1441,
+    "height": 1920
+  },
+  {
+    "title": "Analyse de précision de l’incertitude prédictive de modèles d’apprentissage machine en contexte médical",
+    "date": "2022-10-20",
+    "venue": "CIRIUS Scientific Day",
+    "authors": [
+      "Olivier Lefebvre",
+      "Félix Camirand Lemyre",
+      "Jean-François Ethier",
+      "Martin Vallières"
+    ],
+    "image": "/images/posters/2022-cirius-lefebvre.webp",
+    "pdf": "/publications/posters/2022-cirius-lefebvre.pdf",
+    "width": 1440,
+    "height": 1920
+  },
+  {
+    "title": "Réseaux de neurones graphiques pour la prédiction de la mortalité des patients dans l’année suivant leur admission à l’hôpital",
+    "date": "2022-10-20",
+    "venue": "CIRIUS Scientific Day",
+    "authors": [
+      "Hakima Laribi",
+      "Ryeyan Taseen",
+      "Nicolas Raymond",
+      "Jean-François Ethier",
+      "Martin Vallières"
+    ],
+    "image": "/images/posters/2022-cirius-laribi.webp",
+    "pdf": "/publications/posters/2022-cirius-laribi.pdf",
+    "width": 1440,
+    "height": 1920
+  }
+]

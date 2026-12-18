@@ -20,6 +20,7 @@ const pairs = [
   ["publications.json", "publications.schema.json"],
   ["news.json", "news.schema.json"],
   ["events.json", "events.schema.json"],
+  ["posters.json", "posters.schema.json"],
   ["courses.json", "courses.schema.json"],
   ["research-projects.json", "research-projects.schema.json"],
   ["research-tracks.json", "research-tracks.schema.json"],
