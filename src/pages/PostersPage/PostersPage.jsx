@@ -132,33 +132,68 @@ export default function PostersPage() {
   }, [scrollTo]);
 
   useEffect(() => {
-    if (!ready) return;
+    if (!ready || zoom) return;
     const scroller = scrollerRef.current;
-    let start;
+    let gesture;
     const begin = (event) => {
+      gesture = null;
+      if (event.touches.length !== 1 || window.scrollY > 1) return;
       const touch = event.touches[0];
-      start = { x: touch.clientX, y: touch.clientY, left: scroller.scrollLeft };
+      scrollTo(scroller.scrollLeft, { immediate: true });
+      gesture = {
+        x: touch.clientX,
+        y: touch.clientY,
+        time: event.timeStamp,
+        velocity: 0,
+        vertical: false,
+      };
     };
     const move = (event) => {
-      if (!start || !event.cancelable || window.scrollY > 1 || event.touches.length !== 1) return;
-      const touch = event.touches[0];
-      const dy = start.y - touch.clientY;
-      if (Math.abs(dy) < Math.abs(start.x - touch.clientX)) {
-        start = null;
+      if (!gesture || !event.cancelable || event.touches.length !== 1) {
+        gesture = null;
         return;
       }
-      const max = scroller.scrollWidth - scroller.clientWidth;
-      if ((dy < 0 && start.left <= 1) || (dy > 0 && start.left >= max - 1)) return;
+      const touch = event.touches[0];
+      const dy = gesture.y - touch.clientY;
+      if (!gesture.vertical) {
+        const dx = gesture.x - touch.clientX;
+        if (Math.max(Math.abs(dx), Math.abs(dy)) < 3) return;
+        const left = scroller.scrollLeft;
+        const max = scroller.scrollWidth - scroller.clientWidth;
+        if (Math.abs(dx) > Math.abs(dy) || (dy < 0 && left <= 1) || (dy > 0 && left >= max - 1)) {
+          gesture = null;
+          return;
+        }
+        gesture.vertical = true;
+      }
       event.preventDefault();
-      scrollTo(start.left + dy, { wheel: true });
+      const dt = Math.max(1, event.timeStamp - gesture.time);
+      gesture.velocity = dy / dt;
+      gesture.y = touch.clientY;
+      gesture.time = event.timeStamp;
+      scrollTo(scroller.scrollLeft + dy, { immediate: true });
+    };
+    const end = (event) => {
+      if (gesture?.vertical && event.timeStamp - gesture.time < 80) {
+        const velocity = Math.max(-3, Math.min(3, gesture.velocity));
+        scrollTo(scroller.scrollLeft + velocity * 160, { wheel: true });
+      }
+      gesture = null;
+    };
+    const cancel = () => {
+      gesture = null;
     };
     scroller.addEventListener("touchstart", begin, { passive: true });
     scroller.addEventListener("touchmove", move, { passive: false });
+    scroller.addEventListener("touchend", end, { passive: true });
+    scroller.addEventListener("touchcancel", cancel, { passive: true });
     return () => {
       scroller.removeEventListener("touchstart", begin);
       scroller.removeEventListener("touchmove", move);
+      scroller.removeEventListener("touchend", end);
+      scroller.removeEventListener("touchcancel", cancel);
     };
-  }, [scrollTo, ready]);
+  }, [scrollTo, ready, zoom]);
 
   useEffect(() => {
     if (!ready || zoom) return undefined;
