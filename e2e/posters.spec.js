@@ -1,10 +1,17 @@
 import { expect, test } from "@playwright/test";
 import { posters } from "../src/pages/PostersPage/posters.js";
 
+async function openGallery(page) {
+  await page.goto("/community/posters");
+  const dock = page.locator(".poster-dock");
+  await expect(dock).toBeVisible();
+  await expect(dock).toHaveCSS("opacity", "1");
+}
+
 test("room lighting defaults to dark and stays local to the gallery", async ({ page }) => {
   await page.emulateMedia({ colorScheme: "light", reducedMotion: "reduce" });
   await page.setViewportSize({ width: 320, height: 568 });
-  await page.goto("/community/posters");
+  await openGallery(page);
   const room = page.locator(".poster-gallery");
   const light = page.getByRole("button", { name: "Switch to light room" });
   await expect(room).toHaveCSS("background-color", "rgb(26, 26, 26)");
@@ -39,7 +46,7 @@ test("room lighting defaults to dark and stays local to the gallery", async ({ p
 
 test("dimming the room fades in the picture lights without dimming the print", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/community/posters");
+  await openGallery(page);
   const beam = page.locator(".poster-beam").first();
   await page.getByRole("button", { name: "Switch to light room" }).click();
   await expect(beam).toHaveCSS("opacity", "0");
@@ -70,7 +77,7 @@ test("dimming the room fades in the picture lights without dimming the print", a
 });
 
 test("the wall follows both wheel axes and the date handle can be dragged", async ({ page }) => {
-  await page.goto("/community/posters");
+  await openGallery(page);
   const bar = page.getByRole("scrollbar");
   const previous = page.getByRole("button", { name: "Previous poster" });
   const next = page.getByRole("button", { name: "Next poster" });
@@ -108,7 +115,7 @@ test("each framed poster has a working PDF and only verified events have labels"
 }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.setViewportSize({ width: 375, height: 720 });
-  await page.goto("/community/posters");
+  await openGallery(page);
   const frames = page.locator(".poster-piece");
   await expect(frames).toHaveCount(posters.length);
   for (const [i, poster] of posters.entries()) {
@@ -147,7 +154,7 @@ test("each framed poster has a working PDF and only verified events have labels"
 });
 
 test("calendar avatars spread to reveal individual poster profile links", async ({ page }) => {
-  await page.goto("/community/posters");
+  await openGallery(page);
   const stack = page.locator(".poster-members").first();
   const members = stack.locator(".poster-member");
   const first = members.first();
@@ -178,7 +185,7 @@ test("calendar avatars spread to reveal individual poster profile links", async 
 test("zoom moves into the selected poster and returns to the same wall position", async ({
   page,
 }) => {
-  await page.goto("/community/posters");
+  await openGallery(page);
   const source = page.locator(".poster-frame").first();
   const original = await source.boundingBox();
   await source.click();
@@ -208,7 +215,7 @@ test("zoom moves into the selected poster and returns to the same wall position"
 });
 
 test("poster credits include team coauthors, alumni and external names", async ({ page }) => {
-  await page.goto("/community/posters");
+  await openGallery(page);
   const frames = page.locator(".poster-piece");
   const profiles = (i) =>
     frames
@@ -233,7 +240,7 @@ test("the viewer zooms, pans and fits, with poster navigation confined to the wa
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/community/posters");
+  await openGallery(page);
   await page.getByRole("button", { name: "Next poster" }).click();
   await page.locator(".poster-frame").nth(1).click();
   const dialog = page.getByRole("dialog");

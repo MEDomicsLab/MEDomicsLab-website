@@ -6,6 +6,7 @@ import { posters } from "./posters";
 import PosterCredits from "./PosterCredits";
 import OpenCapsule from "../../components/OpenCapsule/OpenCapsule";
 import PosterZoom from "./PosterZoom";
+import PosterLoader from "./PosterLoader";
 import "./PostersPage.css";
 
 const Poster = memo(function Poster({ poster, index, onCenter, onZoom, zoomed, capsule }) {
@@ -45,7 +46,7 @@ const Poster = memo(function Poster({ poster, index, onCenter, onZoom, zoomed, c
           width={width}
           height={height}
           alt={title}
-          loading={index < 2 ? "eager" : "lazy"}
+          decoding="async"
           draggable={false}
         />
       </button>
@@ -68,11 +69,12 @@ export default function PostersPage() {
   const scrollerRef = useRef(null);
   const wallRef = useRef(null);
   const centers = useRef([]);
+  const [ready, setReady] = useState(false);
   const [current, setCurrent] = useState(0);
   const [lightRoom, setLightRoom] = useState(false);
   const [zoom, setZoom] = useState(null);
   const scrollTo = useTimelineScroll(scrollerRef, {
-    locked: !!zoom,
+    locked: !ready || !!zoom,
     wheelRef: galleryRef,
     smooth: true,
   });
@@ -130,6 +132,7 @@ export default function PostersPage() {
   }, [scrollTo]);
 
   useEffect(() => {
+    if (!ready) return;
     const scroller = scrollerRef.current;
     let start;
     const begin = (event) => {
@@ -155,10 +158,10 @@ export default function PostersPage() {
       scroller.removeEventListener("touchstart", begin);
       scroller.removeEventListener("touchmove", move);
     };
-  }, [scrollTo]);
+  }, [scrollTo, ready]);
 
   useEffect(() => {
-    if (zoom) return undefined;
+    if (!ready || zoom) return undefined;
     const onKey = (event) => {
       if (
         event.defaultPrevented ||
@@ -188,7 +191,7 @@ export default function PostersPage() {
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [current, center, zoom]);
+  }, [current, center, zoom, ready]);
 
   const poster = posters[current];
   const date = poster.dateLabel;
@@ -199,11 +202,19 @@ export default function PostersPage() {
       className="poster-gallery"
       data-room={lightRoom ? "light" : "dark"}
       aria-labelledby="posters-title"
+      aria-busy={!ready}
     >
       <h1 className="sr-only" id="posters-title">
         Posters
       </h1>
-      <div id="posters-scroller" className="poster-scroller" ref={scrollerRef} tabIndex={-1}>
+      <PosterLoader wallRef={wallRef} onLoaded={setReady} />
+      <div
+        id="posters-scroller"
+        className="poster-scroller"
+        ref={scrollerRef}
+        tabIndex={-1}
+        inert={ready ? undefined : ""}
+      >
         <div className="poster-wall" ref={wallRef}>
           {posters.map((piece, index) => (
             <Poster
@@ -218,7 +229,7 @@ export default function PostersPage() {
           ))}
         </div>
       </div>
-      <div className="poster-dock">
+      <div className="poster-dock" inert={ready ? undefined : ""}>
         <div className="evcal-bar">
           <button
             type="button"

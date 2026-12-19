@@ -748,3 +748,57 @@ html:has(.poster-zoom[open]) {
   width: var(--fit);
   pointer-events: none;
 }
+
+.poster-loader {
+  position: absolute;
+  z-index: 2;
+  top: calc((var(--wall) + var(--headroom) - var(--footroom)) / 2);
+  inset-inline: 0;
+  translate: 0 -50%;
+  text-align: center;
+  color: var(--neue-paper);
+  font-size: clamp(28px, 4.5svh, 54px);
+  font-variant-numeric: tabular-nums;
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  line-height: 1;
+  pointer-events: none;
+}
+.poster-load-error {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 16px;
+  font-size: 15px;
+  letter-spacing: normal;
+}
+.poster-load-error button {
+  pointer-events: auto;
+}
+.poster-gallery[aria-busy="false"] .poster-loader {
+  opacity: 0;
+  visibility: hidden;
+}
+.poster-gallery[aria-busy="true"] .poster-scroller {
+  overflow: hidden;
+}
+.poster-gallery[aria-busy="true"] :is(.poster-frame, figcaption, .poster-dock) {
+  visibility: hidden;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .poster-loader {
+    transition:
+      opacity 200ms ease,
+      visibility 0s 200ms;
+  }
+  .poster-gallery[aria-busy="false"] :is(.poster-frame, figcaption, .poster-dock) {
+    animation: poster-fade-in 700ms ease-in-out 160ms backwards;
+  }
+}
+@keyframes poster-fade-in {
+  from {
+    visibility: hidden;
+    opacity: 0;
+  }
+}
