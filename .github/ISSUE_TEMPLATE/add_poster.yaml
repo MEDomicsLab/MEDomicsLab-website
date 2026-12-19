@@ -1,0 +1,111 @@
+name: "Add a poster"
+description: Submit a research poster to the Community Posters gallery.
+title: "[POSTER] - <poster title>"
+labels:
+  - "content"
+  - "poster"
+assignees:
+  - "simonprovost"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        <div align="center">
+          <a href="https://medomicslab.com/community/posters">
+            <img src="https://raw.githubusercontent.com/MEDomicsLab/MEDomicsLab-website/refs/heads/main/docs/assets/banner/medomicslab-banner.webp" alt="MEDomicsLab banner" width="320">
+          </a>
+          <br>
+          <strong>MEDomicsLab Posters Gallery</strong>
+          <br>
+          <a href="https://medomicslab.com/community/posters">View the gallery</a>
+        </div>
+
+        Submit one poster per issue. The automation creates a WebP preview from the PDF, adds the poster to the gallery by date, and opens a draft pull request for a maintainer to review.
+
+        Use the event form separately to announce or recap the event itself.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: "Before submitting"
+      options:
+        - label: This poster and the people credited on it may be listed publicly.
+          required: true
+        - label: Lab member names match `src/data/team.json` exactly.
+          required: true
+  - type: input
+    id: title
+    attributes:
+      label: "Poster title"
+      description: Full title as printed on the poster.
+    validations:
+      required: true
+  - type: input
+    id: slug
+    attributes:
+      label: "Suggested slug"
+      description: A short, unique filename including the year and event or first author.
+      placeholder: "2026-ri-muhc-provost"
+    validations:
+      required: true
+  - type: input
+    id: date
+    attributes:
+      label: "Date"
+      description: First day of the event in ISO YYYY-MM-DD format. If the event is unknown, use the poster's creation date for ordering and leave the venue blank.
+      placeholder: "2026-12-10"
+    validations:
+      required: true
+  - type: input
+    id: end-date
+    attributes:
+      label: "End date"
+      description: Optional last day of a multi-day event in ISO YYYY-MM-DD format.
+      placeholder: "2026-12-11"
+    validations:
+      required: false
+  - type: input
+    id: venue
+    attributes:
+      label: "Venue"
+      description: Conference or event name. Leave blank when unknown to hide the venue and date on the wall.
+      placeholder: "RI-MUHC Research Showcase"
+    validations:
+      required: false
+  - type: input
+    id: authors
+    attributes:
+      label: "Authors"
+      description: Comma-separated names in the order shown on the poster. Lab member profiles are linked automatically.
+      placeholder: "Simon Provost, Martin Vallières"
+    validations:
+      required: false
+  - type: input
+    id: presenters
+    attributes:
+      label: "Presenters"
+      description: Optional comma-separated names if known.
+    validations:
+      required: false
+  - type: input
+    id: supervisors
+    attributes:
+      label: "Supervisors"
+      description: Optional comma-separated names if known.
+    validations:
+      required: false
+  - type: input
+    id: team
+    attributes:
+      label: "Team members"
+      description: Other credited team members, comma-separated if applicable.
+    validations:
+      required: false
+  - type: textarea
+    id: pdf
+    attributes:
+      label: "Poster PDF"
+      description: |
+        Drag and drop one single-page PDF, at most 10 MB. The automation keeps the PDF for download and builds the WebP preview automatically.
+        To reuse a PDF that is already on the lab website, paste its repository-relative public URL, such as /publications/2026-08-13-ri-muhc-summer-student-research-day/1-05-thanh-tri-nguyen.pdf.
+    validations:
+      required: true

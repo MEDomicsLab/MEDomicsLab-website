@@ -32,11 +32,12 @@ import { publication } from "./lib/handlers/publication.mjs";
 import { news } from "./lib/handlers/news.mjs";
 import { event } from "./lib/handlers/event.mjs";
 import { team } from "./lib/handlers/team.mjs";
+import { poster } from "./lib/handlers/poster.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
 const root = path.resolve(path.dirname(__filename), "..", "..");
 
-const HANDLERS = { publication, news, event, team };
+const HANDLERS = { publication, news, event, team, poster };
 
 function pickHandler(labels) {
   const lower = labels.map((l) => l.toLowerCase());

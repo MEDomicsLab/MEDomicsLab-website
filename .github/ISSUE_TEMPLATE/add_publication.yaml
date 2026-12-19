@@ -62,7 +62,7 @@ body:
     id: type
     attributes:
       label: "Type"
-      description: Must be one of the three values supported by `publications.schema.json`. Use "Conference Papers" for full manuscripts. Submit conference abstracts, talks and posters with the "Add an event" form.
+      description: Must be one of the three values supported by `publications.schema.json`. Use "Conference Papers" for full manuscripts, "Add an event" for conference abstracts and talks, and "Add a poster" for the Posters gallery.
       options:
         - "Journal Papers"
         - "Conference Papers"

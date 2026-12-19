@@ -22,7 +22,7 @@ body:
 
         <em>Feeds <code>src/data/events.json</code> and <code>src/content/community/events/&lt;slug&gt;.md</code>.</em>
 
-        Events appear on the Events calendar as a card (title, date, speakers' photos, and the event's pictures). Opening a card shows the event: its details (kind, dates, venue) and contributors on the left, stored in `events.json`, and the Markdown body on the right. The location field supplies the venue. The Markdown body holds time, description, abstract, agenda, and media; links listed under a `## Links` heading are shown beside the event details. An event with a future start date also appears among the upcoming events on the homepage. Talks and posters belong here, not in the publication form.
+        Events appear on the Events calendar as a card (title, date, speakers' photos, and the event's pictures). Opening a card shows the event: its details (kind, dates, venue) and contributors on the left, stored in `events.json`, and the Markdown body on the right. The location field supplies the venue. The Markdown body holds time, description, abstract, agenda, and media; links listed under a `## Links` heading are shown beside the event details. An event with a future start date also appears among the upcoming events on the homepage. Use this form for talks and poster presentations on the calendar. Use the Add a poster form to publish a research poster in the Posters gallery.
 
         See [`src/content/_templates/event.md`](https://github.com/MEDomicsLab/MEDomicsLab-website/blob/main/src/content/_templates/event.md) for the markdown skeleton.
   - type: checkboxes

@@ -62,7 +62,7 @@ Use the `Add a new publication` template.
 A publication entry needs:
 
 - A title, comma-separated authors, a venue, the publication date, and the display year.
-- A _kind_ picked from the dropdown (`Journal Papers`, `Conference Papers`, `Preprints`). Submit conference abstracts, talks and posters with the event form.
+- A _kind_ picked from the dropdown (`Journal Papers`, `Conference Papers`, `Preprints`). Use the event form for conference abstracts and talks, and the poster form for the Posters gallery.
 - A public DOI, publisher, or preprint URL. The entry opens this URL directly.
 
 The automation appends the entry to the matching year bucket in [`src/data/publications.json`](./src/data/publications.json).
@@ -88,6 +88,21 @@ Cover at minimum:
 - Contributors / speakers, comma-separated, lab spelling.
 
 Event details live in [`src/data/events.json`](./src/data/events.json) and appear in the right-hand sidebar: `date`, optional `endDate`, `kind` (falling back to `category`), and `venue`. The sidebar shows a date only when an exact date is available. News entries can store an exact `date`, or use an `event` object with any known `date`, `kind`, and `venue` (plus optional `endDate`, which requires `date`) for event recaps. News dates are added only when the source text, title, or imagery states them. Contributors appear underneath. The submission form saves event dates, kind, and location (as `venue`) automatically. Keep time, registration, links, description, abstract, agenda, and media in `src/content/community/events/<slug>.md`, which supports HTML and standard Markdown images. Add each photo in its own paragraph to display full-width images with rounded corners, as in the latest Mila news post.
+
+</details>
+
+<details>
+<summary><strong>Add a research poster</strong></summary>
+
+<br>
+
+Use the `Add a poster` template for the Community Posters gallery.
+
+- The poster title, a unique slug, and the event date in ISO format. If the event is unknown, use the poster's creation date and leave the venue blank.
+- The venue and optional end date, along with the credited authors, presenters, supervisors or team members. Use names from `src/data/team.json` for lab members.
+- A single-page PDF, up to 10 MB when uploaded. An existing PDF under `/publications/` can also be reused by pasting its public path.
+
+The automation generates a WebP preview, saves uploaded PDFs under `public/publications/posters/`, and inserts the poster into [`src/data/posters.json`](./src/data/posters.json) in reverse chronological order. A maintainer reviews the draft PR before merging. Submit a separate event issue if the event also needs an entry on the calendar.
 
 </details>
 
