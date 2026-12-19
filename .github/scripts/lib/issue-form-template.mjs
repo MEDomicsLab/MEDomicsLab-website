@@ -4,6 +4,7 @@ import yaml from "js-yaml";
 
 const TEMPLATE_FILES = {
   event: "add_event.yaml",
+  poster: "add_poster.yaml",
   news: "add_news.yaml",
   publication: "add_publication.yaml",
   team: "add_team_member.yaml",

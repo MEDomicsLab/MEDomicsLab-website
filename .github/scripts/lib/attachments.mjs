@@ -80,7 +80,7 @@ export function detectFileType(buffer) {
 // Without ATTACHMENTS_TOKEN, a PDF next to an image 404s until the issue gets a comment.
 export const DOWNLOAD_RETRY = { retries: 10, delayMs: 20000 };
 
-class AttachmentRejectedError extends Error {}
+export class AttachmentRejectedError extends Error {}
 
 export const formatSize = (bytes) => {
   if (bytes < 1024) return `${bytes} B`;
@@ -119,7 +119,7 @@ async function fetchAttachmentOnce(url) {
   });
 }
 
-async function downloadAttachment(url) {
+export async function downloadAttachment(url) {
   const tooLarge = (bytes) =>
     new AttachmentRejectedError(
       `Attachment ${url} is ${formatSize(bytes)}, over the ${MAX_ATTACHMENT_BYTES / 1024 / 1024} MB limit. Compress it or link to it instead.`

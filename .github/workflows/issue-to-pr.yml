@@ -26,7 +26,8 @@ jobs:
       contains(github.event.issue.labels.*.name, 'publication') ||
       contains(github.event.issue.labels.*.name, 'news') ||
       contains(github.event.issue.labels.*.name, 'event') ||
-      contains(github.event.issue.labels.*.name, 'team')
+      contains(github.event.issue.labels.*.name, 'team') ||
+      contains(github.event.issue.labels.*.name, 'poster')
     runs-on: ubuntu-24.04
     steps:
       # Must stay first: a comment is what makes GitHub publish PDFs attached next to an image.
@@ -52,6 +53,14 @@ jobs:
           node-version: "20"
           cache: npm
       - run: npm ci --no-audit --no-fund
+
+      - name: Install PDF renderer
+        if: contains(github.event.issue.labels.*.name, 'poster')
+        run: |
+          if ! command -v pdftoppm >/dev/null || ! command -v pdfinfo >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y poppler-utils
+          fi
 
       - name: Configure git identity
         run: |

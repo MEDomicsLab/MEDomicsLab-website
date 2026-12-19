@@ -1,11 +1,29 @@
 import { expect, test } from "@playwright/test";
 import { posters } from "../src/pages/PostersPage/posters.js";
 
+const showcase = "/publications/posters/2026-ri-muhc-provost.pdf";
+const horizons = "/publications/posters/2026-ctr-horizons-duran.pdf";
+
+const posterIndex = (pdf) => posters.findIndex((poster) => poster.pdf === pdf);
+
 async function openGallery(page) {
   await page.goto("/community/posters");
   const dock = page.locator(".poster-dock");
   await expect(dock).toBeVisible();
   await expect(dock).toHaveCSS("opacity", "1");
+}
+
+async function centerPoster(page, pdf) {
+  const index = posterIndex(pdf);
+  const piece = page.locator(".poster-piece").nth(index);
+  await piece.evaluate((element) => {
+    const scroller = element.closest(".poster-scroller");
+    scroller.scrollLeft = element.offsetLeft + (element.offsetWidth - scroller.clientWidth) / 2;
+  });
+  await expect(page.getByRole("scrollbar")).toHaveAccessibleName(
+    `Poster ${index + 1} of ${posters.length}, ${posters[index].dateLabel}`
+  );
+  return piece;
 }
 
 test("room lighting defaults to dark and stays local to the gallery", async ({ page }) => {
@@ -84,9 +102,16 @@ test("the wall follows both wheel axes and the date handle can be dragged", asyn
   await expect(previous).toBeDisabled();
   await expect(bar).toHaveText(posters[0].dateLabel);
   await page.mouse.move(620, 360);
-  await page.mouse.wheel(0, 560);
-  await expect(bar).toHaveText(posters[1].dateLabel);
-  await page.mouse.wheel(-560, 0);
+  const distance = await page
+    .locator(".poster-piece")
+    .evaluateAll(([first, second]) =>
+      Math.round(
+        second.offsetLeft + second.offsetWidth / 2 - first.offsetLeft - first.offsetWidth / 2
+      )
+    );
+  await page.mouse.wheel(0, distance);
+  await expect(bar).toHaveAccessibleName(`Poster 2 of ${posters.length}, ${posters[1].dateLabel}`);
+  await page.mouse.wheel(-distance, 0);
   await expect(bar).toHaveText(posters[0].dateLabel);
   await expect
     .poll(() => page.locator("#posters-scroller").evaluate((el) => el.scrollLeft))
@@ -155,7 +180,8 @@ test("each framed poster has a working PDF and only verified events have labels"
 
 test("calendar avatars spread to reveal individual poster profile links", async ({ page }) => {
   await openGallery(page);
-  const stack = page.locator(".poster-members").first();
+  const piece = await centerPoster(page, showcase);
+  const stack = piece.locator(".poster-members");
   const members = stack.locator(".poster-member");
   const first = members.first();
   const second = members.nth(1);
@@ -168,7 +194,7 @@ test("calendar avatars spread to reveal individual poster profile links", async 
   await expect.poll(secondLeft).toBeGreaterThan(right);
   const name = stack.locator(".poster-member-name");
   await expect(name).toHaveText("Simon Provost");
-  const download = await page.locator(".poster-download").first().boundingBox();
+  const download = await piece.locator(".poster-download").boundingBox();
   expect((await name.boundingBox()).y).toBeGreaterThan(download.y + download.height);
   await second.hover();
   await expect(name).toHaveText("Martin Vallières");
@@ -186,7 +212,8 @@ test("zoom moves into the selected poster and returns to the same wall position"
   page,
 }) => {
   await openGallery(page);
-  const source = page.locator(".poster-frame").first();
+  const piece = await centerPoster(page, showcase);
+  const source = piece.locator(".poster-frame");
   const original = await source.boundingBox();
   await source.click();
   const dialog = page.getByRole("dialog");
@@ -195,7 +222,7 @@ test("zoom moves into the selected poster and returns to the same wall position"
   await expect
     .poll(async () => (await print.boundingBox()).width)
     .toBeGreaterThan(original.width * 1.5);
-  await expect(dialog.locator("a[download]")).toHaveAttribute("href", posters[0].pdf);
+  await expect(dialog.locator("a[download]")).toHaveAttribute("href", showcase);
   await print.click();
   await expect(print).toHaveAttribute("aria-pressed", "true");
   await expect.poll(async () => (await print.boundingBox()).width).toBeGreaterThan(1200);
@@ -217,21 +244,23 @@ test("zoom moves into the selected poster and returns to the same wall position"
 test("poster credits include team coauthors, alumni and external names", async ({ page }) => {
   await openGallery(page);
   const frames = page.locator(".poster-piece");
-  const profiles = (i) =>
+  const profiles = (pdf) =>
     frames
-      .nth(i)
+      .nth(posterIndex(pdf))
       .locator(".poster-member")
       .evaluateAll((links) => links.map((link) => link.pathname));
-  expect(await profiles(0)).toEqual(["/team/simon-provost", "/team/martin-vallieres"]);
-  expect(await profiles(7)).toEqual([
+  const rsn = "/publications/posters/2026-rsn-sahbi.pdf";
+  const radiomics = "/publications/posters/2022-radiomique-allaire.pdf";
+  expect(await profiles(showcase)).toEqual(["/team/simon-provost", "/team/martin-vallieres"]);
+  expect(await profiles(rsn)).toEqual([
     "/team/ouael-nedjem-eddine-sahbi",
     "/team/hithem-lamri",
     "/team/martin-vallieres",
   ]);
-  await expect(frames.nth(7)).toContainText("Bessam Abdulrazak");
-  expect(await profiles(10)).toEqual(["/team/andreanne-allaire", "/team/martin-vallieres"]);
-  await expect(frames.nth(10)).toContainText("Yannick Lemaréchal");
-  await expect(frames.nth(10)).toContainText("Philippe Després");
+  await expect(frames.nth(posterIndex(rsn))).toContainText("Bessam Abdulrazak");
+  expect(await profiles(radiomics)).toEqual(["/team/andreanne-allaire", "/team/martin-vallieres"]);
+  await expect(frames.nth(posterIndex(radiomics))).toContainText("Yannick Lemaréchal");
+  await expect(frames.nth(posterIndex(radiomics))).toContainText("Philippe Després");
   await frames.first().locator(".poster-frame").hover();
   await expect(page.locator(".neue-postcard-capsule.is-shown")).toHaveText("Open poster");
 });
@@ -241,14 +270,16 @@ test("the viewer zooms, pans and fits, with poster navigation confined to the wa
 }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await openGallery(page);
-  await page.getByRole("button", { name: "Next poster" }).click();
-  await page.locator(".poster-frame").nth(1).click();
+  const poster = posters[posterIndex(horizons)];
+  const piece = await centerPoster(page, horizons);
+  const source = piece.locator(".poster-frame");
+  await source.click();
   const dialog = page.getByRole("dialog");
   const tool = (name) => dialog.getByRole("button", { name, exact: true });
   await expect(tool("Next poster")).toHaveCount(0);
   await expect(tool("Previous poster")).toHaveCount(0);
-  await expect(dialog).toHaveAccessibleName(posters[1].title);
-  await expect(dialog.locator("a[download]")).toHaveAttribute("href", posters[1].pdf);
+  await expect(dialog).toHaveAccessibleName(poster.title);
+  await expect(dialog.locator("a[download]")).toHaveAttribute("href", poster.pdf);
   const print = dialog.locator(".poster-zoom-print");
   const fit = await print.boundingBox();
   await tool("Zoom in").click();
@@ -265,11 +296,11 @@ test("the viewer zooms, pans and fits, with poster navigation confined to the wa
   await tool("Fit poster").click();
   expect((await print.boundingBox()).width).toBeCloseTo(fit.width, 0);
   await page.keyboard.press("ArrowLeft");
-  await expect(dialog).toHaveAccessibleName(posters[1].title);
+  await expect(dialog).toHaveAccessibleName(poster.title);
   await page.keyboard.press("ArrowRight");
-  await expect(dialog).toHaveAccessibleName(posters[1].title);
+  await expect(dialog).toHaveAccessibleName(poster.title);
   await tool("Close poster").click();
   await expect(dialog).toHaveCount(0);
-  await expect(page.getByRole("scrollbar")).toHaveText(posters[1].dateLabel);
-  await expect(page.locator(".poster-frame").nth(1)).toBeFocused();
+  await expect(page.getByRole("scrollbar")).toHaveText(poster.dateLabel);
+  await expect(source).toBeFocused();
 });
