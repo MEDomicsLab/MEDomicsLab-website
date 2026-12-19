@@ -1,5 +1,16 @@
 [
   {
+    "title": "Test LIVE",
+    "date": "2026-12-18",
+    "venue": "RI-MUHC MPU",
+    "authors": ["Simon Provost", "Mahdi Loufti"],
+    "presenters": ["Simon Provost"],
+    "image": "/images/posters/2026-ri-test.webp",
+    "pdf": "/publications/posters/2026-ri-test.pdf",
+    "width": 2304,
+    "height": 3072
+  },
+  {
     "title": "Agentic Artificial Intelligence for Precision Medicine Research with MEDomics",
     "date": "2026-12-10",
     "venue": "RI-MUHC Research Showcase",
