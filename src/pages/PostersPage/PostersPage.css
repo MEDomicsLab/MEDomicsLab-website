@@ -739,6 +739,39 @@ html:has(.poster-zoom[open]) {
   cursor: grabbing;
 }
 
+@media (pointer: coarse) {
+  .poster-zoom {
+    --fit: min(100vw - 64px, (100dvh - 136px - env(safe-area-inset-bottom)) * var(--ratio));
+  }
+  .poster-zoom-background {
+    background: light-dark(#e9e4dce8, #0a0908d9);
+    backdrop-filter: none;
+  }
+  .poster-zoom-tools {
+    top: auto;
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    touch-action: manipulation;
+  }
+  .poster-zoom-tools :is(button, a) {
+    width: 44px;
+    height: 44px;
+  }
+  .poster-zoom-view {
+    bottom: calc(76px + env(safe-area-inset-bottom));
+    padding: 30px 32px;
+    overflow-anchor: none;
+    touch-action: manipulation;
+  }
+  .poster-zoom[data-magnified="true"] .poster-zoom-view {
+    pointer-events: auto;
+  }
+  .poster-zoom[data-magnified="true"] .poster-zoom-print {
+    touch-action: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+}
+
 .poster-zoom[data-closing] .poster-zoom-view {
   overflow: visible;
 }

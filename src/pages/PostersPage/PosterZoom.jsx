@@ -10,6 +10,8 @@ const timing = {
 
 const move = (x, y, zoom) => `translate(${x}px, ${y}px) scale(${zoom})`;
 
+const touchScreen = () => window.matchMedia("(pointer: coarse)").matches;
+
 function cameraMove(source, frame, scroller, dialog) {
   const from = source.getBoundingClientRect();
   const to = frame.getBoundingClientRect();
@@ -19,16 +21,23 @@ function cameraMove(source, frame, scroller, dialog) {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return [];
   const dx = to.left - from.left;
   const dy = to.top - from.top;
+  const mobile = touchScreen();
+  const entrance = mobile ? { ...timing, duration: 320 } : timing;
   const wallX = dx - (from.left - room.left) * (scale - 1);
   const wallY = dy - (from.top - room.top) * (scale - 1);
-  return [
-    frame.animate([{ transform: move(-dx, -dy, 1 / scale) }, { transform: "none" }], timing),
-    scroller.animate([{ transform: "none" }, { transform: move(wallX, wallY, scale) }], timing),
+  const animations = [
+    frame.animate([{ transform: move(-dx, -dy, 1 / scale) }, { transform: "none" }], entrance),
     dialog
       .querySelector(".poster-zoom-background")
-      .animate([{ opacity: 0 }, { opacity: 1 }], timing),
-    dialog.querySelector(".poster-zoom-tools").animate([{ opacity: 0 }, { opacity: 1 }], timing),
+      .animate([{ opacity: 0 }, { opacity: 1 }], entrance),
+    dialog.querySelector(".poster-zoom-tools").animate([{ opacity: 0 }, { opacity: 1 }], entrance),
   ];
+  if (!mobile) {
+    animations.push(
+      scroller.animate([{ transform: "none" }, { transform: move(wallX, wallY, scale) }], timing)
+    );
+  }
+  return animations;
 }
 
 const levels = [1, 1.5, 2, 3, 4, 6];
@@ -85,25 +94,35 @@ export default function PosterZoom({ index, source, scroller, onClose }) {
     const to = source.getBoundingClientRect();
     const width = frame.getBoundingClientRect().width;
     const at = (rect) => ({ transform: move(rect.left, rect.top, rect.width / width) });
-    const exit = { duration: level ? 620 : 480, easing: "cubic-bezier(.32,0,.2,1)", fill: "both" };
+    const mobile = touchScreen();
+    const exit = {
+      duration: mobile ? 220 : level ? 620 : 480,
+      easing: "cubic-bezier(.32,0,.2,1)",
+      fill: "both",
+    };
     camera.current = [
       frame.animate([at(from), at(to)], exit),
-      scroller.animate([{ transform: wallTransform }, { transform: "none" }], exit),
       ...overlays.map((el) => el.animate([{ opacity }, { opacity: 0 }], exit)),
     ];
+    if (!mobile) {
+      camera.current.push(
+        scroller.animate([{ transform: wallTransform }, { transform: "none" }], exit)
+      );
+    }
     camera.current[0].onfinish = onClose;
   };
 
   const zoom = (next, event) => {
     if (closing.current || !levels[next] || next === level) return;
     const frame = frameRef.current;
+    if (touchScreen()) frame.getAnimations().forEach((animation) => animation.finish());
     const bounds = frame.getBoundingClientRect();
     const view = frame.parentElement.getBoundingClientRect();
     const { paddingTop, paddingBottom } = getComputedStyle(frame.parentElement);
-    const x = event?.detail ? event.clientX : view.width / 2;
+    const x = event?.detail ? event.clientX : view.left + view.width / 2;
     const y = event?.detail
       ? event.clientY
-      : (view.height + parseFloat(paddingTop) - parseFloat(paddingBottom)) / 2;
+      : view.top + (view.height + parseFloat(paddingTop) - parseFloat(paddingBottom)) / 2;
     anchor.current = { bounds, x, y };
     setLevel(next);
   };
@@ -121,7 +140,7 @@ export default function PosterZoom({ index, source, scroller, onClose }) {
       enlarged.left + (x - bounds.left) * scale - x,
       enlarged.top + (y - bounds.top) * scale - y
     );
-    if (camera.current.length) {
+    if (camera.current.length && !touchScreen()) {
       const target = frame.getBoundingClientRect();
       const dx = bounds.left - target.left;
       const dy = bounds.top - target.top;
@@ -133,8 +152,9 @@ export default function PosterZoom({ index, source, scroller, onClose }) {
   }, [level]);
 
   const startPan = (event) => {
+    if (!event.isPrimary) return;
     drag.current = null;
-    if (!level || event.pointerType !== "mouse" || event.button !== 0) return;
+    if (!level || event.button !== 0) return;
     const view = event.currentTarget.parentElement;
     drag.current = {
       x: event.clientX,
@@ -178,6 +198,7 @@ export default function PosterZoom({ index, source, scroller, onClose }) {
       ref={dialogRef}
       className="poster-zoom"
       style={{ "--ratio": poster.width / poster.height, "--zoom": levels[level] }}
+      data-magnified={level > 0}
       aria-label={poster.title}
       data-lenis-prevent=""
       onKeyDown={handleKey}
@@ -219,6 +240,7 @@ export default function PosterZoom({ index, source, scroller, onClose }) {
           onPointerMove={pan}
           onClick={(event) => {
             if (event.detail && drag.current?.moved) return;
+            if (event.detail && level && touchScreen()) return;
             zoom(level ? 0 : 3, event);
           }}
         >
